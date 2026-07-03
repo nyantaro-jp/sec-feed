@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sec Feed</title>
+<meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{
+    --bg:#0b0f14;
+    --surface:#141b24;
+    --surface-2:#1b2431;
+    --line:#26313f;
+    --text:#e6edf3;
+    --muted:#8ba0b4;
+    --faint:#5c6f82;
+    --critical:#f2555a;
+    --high:#f0883e;
+    --medium:#d4a72c;
+    --low:#3fb0ac;
+    --info:#6b7a8d;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--text);font-family:var(--sans);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px 80px}
+
+  header{position:sticky;top:0;z-index:10;background:linear-gradient(var(--bg) 70%,rgba(11,15,20,0));padding-top:14px}
+  .brand{display:flex;align-items:baseline;gap:10px;padding:0 2px 12px}
+  .brand h1{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.06em}
+  .brand h1 .dot{color:var(--critical)}
+  .brand .updated{font-family:var(--mono);font-size:11px;color:var(--faint);margin-left:auto}
+
+  .search{width:100%;background:var(--surface);border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:11px 14px;font-family:var(--sans);font-size:15px;outline:none}
+  .search::placeholder{color:var(--faint)}
+  .search:focus{border-color:var(--faint)}
+
+  .filters{display:flex;gap:7px;overflow-x:auto;padding:11px 2px 4px;-ms-overflow-style:none;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);color:var(--muted);
+    font-family:var(--mono);font-size:12px;padding:6px 11px;border-radius:20px;cursor:pointer;
+    white-space:nowrap;transition:.12s}
+  .chip[data-on="1"]{color:var(--bg);font-weight:600}
+  .chip[data-sev="all"][data-on="1"]{background:var(--text);border-color:var(--text)}
+  .chip[data-sev="critical"][data-on="1"]{background:var(--critical);border-color:var(--critical)}
+  .chip[data-sev="high"][data-on="1"]{background:var(--high);border-color:var(--high)}
+  .chip[data-sev="medium"][data-on="1"]{background:var(--medium);border-color:var(--medium)}
+  .chip[data-sev="low"][data-on="1"]{background:var(--low);border-color:var(--low)}
+  .chip[data-sev="info"][data-on="1"]{background:var(--info);border-color:var(--info)}
+
+  .list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+
+  .card{position:relative;background:var(--surface);border:1px solid var(--line);
+    border-left:3px solid var(--info);border-radius:12px;padding:14px 15px 15px;overflow:hidden}
+  .card[data-sev="critical"]{border-left-color:var(--critical)}
+  .card[data-sev="high"]{border-left-color:var(--high)}
+  .card[data-sev="medium"]{border-left-color:var(--medium)}
+  .card[data-sev="low"]{border-left-color:var(--low)}
+  .card[data-sev="info"]{border-left-color:var(--info)}
+
+  .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:8px}
+  .sev-pill{padding:2px 7px;border-radius:5px;font-weight:600;letter-spacing:.04em}
+  .card[data-sev="critical"] .sev-pill{color:var(--critical);background:rgba(242,85,90,.12)}
+  .card[data-sev="high"] .sev-pill{color:var(--high);background:rgba(240,136,62,.12)}
+  .card[data-sev="medium"] .sev-pill{color:var(--medium);background:rgba(212,167,44,.12)}
+  .card[data-sev="low"] .sev-pill{color:var(--low);background:rgba(63,176,172,.12)}
+  .card[data-sev="info"] .sev-pill{color:var(--muted);background:rgba(107,122,141,.14)}
+  .meta .cve{color:var(--muted)}
+  .meta .sep{color:var(--line)}
+
+  .card h2{font-size:16.5px;font-weight:600;line-height:1.4;margin-bottom:7px}
+  .card h2 a{color:var(--text);text-decoration:none}
+  .card h2 a:active{opacity:.7}
+  .card p{font-size:14px;color:var(--muted);margin-bottom:11px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--faint);background:var(--surface-2);
+    padding:3px 8px;border-radius:5px;cursor:pointer}
+  .tag::before{content:"#";opacity:.5}
+
+  .src{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:10px;display:flex;gap:6px;align-items:center}
+  .src a{color:var(--low);text-decoration:none}
+
+  .empty{text-align:center;color:var(--faint);font-family:var(--mono);font-size:13px;padding:60px 20px}
+  .empty b{color:var(--muted);display:block;margin-bottom:6px;font-size:14px}
+  .skeleton{height:120px;background:var(--surface);border-radius:12px;border:1px solid var(--line);
+    animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:.85}}
+  @media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>SEC<span class="dot">/</span>FEED</h1>
+      <span class="updated" id="updated"></span>
+    </div>
+    <input class="search" id="search" type="search" placeholder="タイトル・タグ・CVEで絞り込み" autocomplete="off">
+    <div class="filters" id="filters">
+      <button class="chip" data-sev="all" data-on="1">ALL</button>
+      <button class="chip" data-sev="critical">CRITICAL</button>
+      <button class="chip" data-sev="high">HIGH</button>
+      <button class="chip" data-sev="medium">MEDIUM</button>
+      <button class="chip" data-sev="low">LOW</button>
+      <button class="chip" data-sev="info">INFO</button>
+    </div>
+  </header>
+  <main class="list" id="list">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </main>
+</div>
+
+<script>
+const SEV_LABEL={critical:"CRITICAL",high:"HIGH",medium:"MEDIUM",low:"LOW",info:"INFO"};
+let ALL=[], sev="all", q="";
+
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function load(){
+  try{
+    const r=await fetch("./news.json?t="+Date.now());
+    if(!r.ok) throw new Error(r.status);
+    const d=await r.json();
+    ALL=(d.items||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+    const u=d.updated?new Date(d.updated):null;
+    document.getElementById("updated").textContent=u?("updated "+u.toLocaleString("ja-JP",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})):"";
+    render();
+  }catch(e){
+    document.getElementById("list").innerHTML=
+      '<div class="empty"><b>読み込めませんでした</b>news.json が見つからないか、まだ配信されていません。</div>';
+  }
+}
+
+function render(){
+  const list=document.getElementById("list");
+  const items=ALL.filter(it=>{
+    if(sev!=="all" && it.severity!==sev) return false;
+    if(!q) return true;
+    const hay=(it.title+" "+(it.tags||[]).join(" ")+" "+(it.cve||"")+" "+(it.summary||"")).toLowerCase();
+    return hay.includes(q);
+  });
+  if(!items.length){
+    list.innerHTML='<div class="empty"><b>該当なし</b>フィルタか検索語を変えてみてください。</div>';
+    return;
+  }
+  list.innerHTML=items.map(it=>{
+    const s=it.severity||"info";
+    const cvss=(it.cvss!=null)?`<span>CVSS ${esc(it.cvss)}</span><span class="sep">/</span>`:"";
+    const cve=it.cve?`<span class="cve">${esc(it.cve)}</span><span class="sep">/</span>`:"";
+    const title=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:esc(it.title);
+    const tags=(it.tags||[]).map(t=>`<span class="tag" data-t="${esc(t)}">${esc(t)}</span>`).join("");
+    const src=it.source?`<div class="src">${esc(it.source)}${it.url?` <span>·</span> <a href="${esc(it.url)}" target="_blank" rel="noopener">開く ↗</a>`:""}</div>`:"";
+    return `<article class="card" data-sev="${esc(s)}">
+      <div class="meta">
+        <span class="sev-pill">${SEV_LABEL[s]||"INFO"}</span>
+        ${cvss}${cve}<span>${esc(it.date||"")}</span>
+      </div>
+      <h2>${title}</h2>
+      ${it.summary?`<p>${esc(it.summary)}</p>`:""}
+      <div class="tags">${tags}</div>
+      ${src}
+    </article>`;
+  }).join("");
+}
+
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  sev=b.dataset.sev;
+  document.querySelectorAll(".chip").forEach(c=>c.dataset.on=(c===b)?"1":"0");
+  render();
+});
+document.getElementById("search").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render();});
+document.getElementById("list").addEventListener("click",e=>{
+  const t=e.target.closest(".tag"); if(!t) return;
+  const s=document.getElementById("search"); s.value=t.dataset.t; q=t.dataset.t.toLowerCase(); render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+load();
+</script>
+</body>
+</html>

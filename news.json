@@ -1,0 +1,408 @@
+{
+  "updated": "2026-07-02T21:20:00+09:00",
+  "items": [
+    {
+      "id": "2026-06-23-cve-unifi",
+      "title": "Ubiquiti UniFi OS に認証前RCEの3段チェーン (CVSS 10.0, KEV登録・実悪用中)",
+      "summary": "CVE-2026-34908/34909/34910 の3連鎖で認証前リモートコード実行が成立。各10.0で6/23にCISA KEV登録、実際に悪用が確認されている。境界機器の管理面が狙われる典型で、外向けUniFi管理ポートの露出見直しが急務。",
+      "severity": "critical",
+      "cvss": 10.0,
+      "cve": "CVE-2026-34908",
+      "date": "2026-06-23",
+      "tags": [
+        "rce",
+        "pre-auth",
+        "chain",
+        "kev",
+        "iot"
+      ],
+      "source": "CISA KEV / Ubiquiti",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/06/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "2026-06-25-cve-cucm-ssrf",
+      "title": "Cisco Unified CM の SSRF が root 到達につながる (CVE-2026-20230, KEV登録)",
+      "summary": "サーバ側リクエスト生成機能を悪用するSSRFから内部到達・特権奪取まで連鎖。6/25にKEV登録。SSRFが単なる情報取得で終わらず、内部メタデータ/管理APIへ横展開して権限昇格する好例で、bug bounty のSSRF深掘り観点と直結。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cve": "CVE-2026-20230",
+      "date": "2026-06-25",
+      "tags": [
+        "ssrf",
+        "web",
+        "kev",
+        "priv-esc"
+      ],
+      "source": "Cisco Security Advisory",
+      "url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-cucm-ssrf-cXPnHcW.html"
+    },
+    {
+      "id": "2026-06-25-cve-windchill",
+      "title": "PTC Windchill に安全でないデシリアライゼーション (CVE-2026-12569, KEV登録)",
+      "summary": "信頼できないオブジェクトのデシリアライズによりコード実行に至る。6/25にKEV登録され実悪用が確認済み。Javaデシリアライゼーションのガジェットチェーン系で、入力がコード文脈へ乗り換わる境界の典型パターン。",
+      "severity": "high",
+      "cvss": 8.1,
+      "cve": "CVE-2026-12569",
+      "date": "2026-06-25",
+      "tags": [
+        "deserialization",
+        "rce",
+        "kev"
+      ],
+      "source": "CISA KEV / PTC",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/06/25/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "2026-06-24-cve-everest-forms",
+      "title": "WordPress Everest Forms の eval 経由 RCE、実悪用継続中",
+      "summary": "フォーム処理内の eval にユーザ入力が到達し任意コード実行。実際に悪用が続いている。ユーザ入力→コード評価という最短経路のインジェクションで、今週の学習テーマ『信頼できない入力がコード文脈へ流れ込む』の代表例。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": null,
+      "date": "2026-06-24",
+      "tags": [
+        "rce",
+        "web",
+        "wordpress",
+        "eval",
+        "injection"
+      ],
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/06/hackers-exploit-critical-everest-forms.html"
+    },
+    {
+      "id": "2026-06-23-cve-lantronix",
+      "title": "Lantronix 機器の脆弱性が KEV 登録 (CVE-2025-67038)",
+      "summary": "6/23にKEV登録された組込みデバイス系の実悪用脆弱性。ネットワーク境界のアプライアンスが継続的に狙われている流れの一つ。",
+      "severity": "high",
+      "cvss": null,
+      "cve": "CVE-2025-67038",
+      "date": "2026-06-23",
+      "tags": [
+        "iot",
+        "kev",
+        "embedded"
+      ],
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/06/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "2026-06-26-cve-netvault",
+      "title": "Quest NetVault Backup に複数脆弱性 (ZDIアドバイザリ)",
+      "summary": "ZDIの一次アドバイザリで公開されたNetVaultの脆弱性クラスタ。認証要否に微妙なニュアンスがあり、バックアップ基盤という高価値ターゲットが標的。CVSSベクタの一部はNVD要確認。",
+      "severity": "high",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-26",
+      "tags": [
+        "backup",
+        "web",
+        "zdi"
+      ],
+      "source": "Zero Day Initiative",
+      "url": "https://threat-modeling.com/vulnerability-intelligence-report-june-26-2026/"
+    },
+    {
+      "id": "2026-06-27-cve-libssh2",
+      "title": "libssh2 の脆弱性に PoC 公開 (6/27)",
+      "summary": "広く組み込まれるSSHクライアントライブラリlibssh2の脆弱性で、6/27にPoCが公開され枠内入り。依存ライブラリ経由で影響範囲が広がるサプライチェーン観点で注視。",
+      "severity": "medium",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-27",
+      "tags": [
+        "ssh",
+        "library",
+        "poc",
+        "supply-chain"
+      ],
+      "source": "週次脆弱性インテリジェンス",
+      "url": "https://threat-modeling.com/vulnerability-intelligence-report-june-26-2026/"
+    },
+    {
+      "id": "2026-06-30-digest",
+      "title": "【まとめ】今週のWeb系CVEダイジェスト (6/23–6/30)：KEV登録ラッシュ",
+      "summary": "対象週の主役はKEV登録の集中（Ubiquiti 3連鎖/Lantronix/Cisco CUCM/PTC Windchill 等、いずれも実悪用確認）。学習価値Top3は eval(Everest Forms) / SSRF→root(Cisco) / 3段チェーン(Ubiquiti)。共通テーマは『信頼できない入力がコード文脈へ流れ込む』インジェクション系。毎週月曜8時に自動生成する運用を設定済み。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "digest",
+        "weekly",
+        "kev",
+        "summary"
+      ],
+      "source": "Cowork weekly-cve-digest",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "2026-wu-ssti-uber",
+      "title": "SSTI: Uber の Server-Side Template Injection (HackerOne #125980)",
+      "summary": "テンプレートエンジンにユーザ入力が渡りサーバ側で評価される古典SSTI。{{7*7}} 系のポリグロットで検知→コード実行へ。入力がコード文脈へ乗り換わる境界の教科書例。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "ssti",
+        "web",
+        "writeup",
+        "bugbounty"
+      ],
+      "source": "HackerOne",
+      "url": "https://hackerone.com/reports/125980"
+    },
+    {
+      "id": "2026-wu-ssrf-analytics",
+      "title": "SSRF: 解析機能経由の Server-Side Request Forgery (HackerOne #2262382)",
+      "summary": "サーバ側でURLを取得する解析/プレビュー機能を突くSSRF。内部メタデータや内部APIへ横展開。サーバ側生成機能はSSRF/キャッシュ/スマグリングの宝庫という原則の実例。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "ssrf",
+        "web",
+        "writeup",
+        "bugbounty"
+      ],
+      "source": "HackerOne",
+      "url": "https://hackerone.com/reports/2262382"
+    },
+    {
+      "id": "2026-wu-oauth-pixiv",
+      "title": "OAuth: pixiv の OAuth 実装不備 (HackerOne #1861974)",
+      "summary": "リダイレクトURIやstate検証の甘さを突くOAuthフローの認可バイパス系。JSレンダリングで全文取得できず要点は公開要約ベース。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "oauth",
+        "auth",
+        "web",
+        "writeup",
+        "bugbounty"
+      ],
+      "source": "HackerOne",
+      "url": "https://hackerone.com/reports/1861974"
+    },
+    {
+      "id": "2026-wu-protopollution-kibana",
+      "title": "プロトタイプ汚染→RCE: Kibana (CVE-2019-7609)",
+      "summary": "JSのプロトタイプ汚染から最終的にRCEへ到達した代表事例。__proto__ 経由でオブジェクト既定値を書き換え、実行経路を掌握する流れを整理。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "prototype-pollution",
+        "rce",
+        "web",
+        "writeup"
+      ],
+      "source": "securitum",
+      "url": "https://research.securitum.com/prototype-pollution-rce-kibana-cve-2019-7609/"
+    },
+    {
+      "id": "2026-wu-mxss-dompurify",
+      "title": "mXSS: DOMPurify のサニタイズbypass",
+      "summary": "名前空間混乱によるmutation XSSでサニタイザを回避。パースとサニタイズの解釈差が生む再序列化の穴を突く。XSS深掘りの必読。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "xss",
+        "mxss",
+        "web",
+        "writeup"
+      ],
+      "source": "securitum",
+      "url": "https://research.securitum.com/dompurify-bypass-using-mxss/"
+    },
+    {
+      "id": "2026-wu-cache-poisoning",
+      "title": "キャッシュ汚染: Practical Web Cache Poisoning (PortSwigger)",
+      "summary": "unkeyedな入力でキャッシュを汚染し他ユーザへペイロードを配信。キー化されない入力の発見手順が体系化されている。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "cache-poisoning",
+        "web",
+        "writeup"
+      ],
+      "source": "PortSwigger Research",
+      "url": "https://portswigger.net/research/practical-web-cache-poisoning"
+    },
+    {
+      "id": "2026-wu-race-statemachine",
+      "title": "レース条件: Smashing the State Machine (PortSwigger)",
+      "summary": "single-packet attack等でリクエストの並行処理の隙を突くレース条件。状態機械の競合を安定して再現する手法。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "race",
+        "web",
+        "writeup"
+      ],
+      "source": "PortSwigger Research",
+      "url": "https://portswigger.net/research/smashing-the-state-machine"
+    },
+    {
+      "id": "2026-wu-smuggling-desync",
+      "title": "リクエストスマグリング: HTTP Desync Attacks (PortSwigger)",
+      "summary": "CL.TE/TE.CL のフロント/バック解釈差を突くリクエストスマグリング。PayPal等で高額報奨。検知から悪用までの手順を提示。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "smuggling",
+        "web",
+        "writeup"
+      ],
+      "source": "PortSwigger Research",
+      "url": "https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn"
+    },
+    {
+      "id": "2026-wu-jwt-algconfusion",
+      "title": "JWT: アルゴリズム混同攻撃 (PortSwigger Academy)",
+      "summary": "RS256公開鍵をHS256の秘密鍵として使わせる署名検証バイパス。鍵の役割取り違えという認証実装の落とし穴。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "jwt",
+        "auth",
+        "web",
+        "writeup"
+      ],
+      "source": "PortSwigger Academy",
+      "url": "https://portswigger.net/web-security/jwt/algorithm-confusion"
+    },
+    {
+      "id": "2026-wu-graphql-idor",
+      "title": "GraphQL: IDOR + バッチングによる認可バイパス",
+      "summary": "オブジェクト単位の認可欠落をGraphQLのバッチクエリで大量に突くIDOR。認可はオブジェクト単位で抜けるという原則の実例。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "idor",
+        "graphql",
+        "auth",
+        "web",
+        "writeup"
+      ],
+      "source": "InfoSec Write-ups",
+      "url": "https://infosecwriteups.com/graphql-security-how-i-found-and-exploited-critical-idor-and-authorization-bypass-in-a-42ab78e13642"
+    },
+    {
+      "id": "2026-wu-ctf-intigriti-mxss",
+      "title": "【CTF】Intigriti 0921 XSS: 名前空間混乱による mXSS",
+      "summary": "mXSSの原理をCTFで再現。実バウンティのDOMPurify bypassと原理がペアになる練習用。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "xss",
+        "mxss",
+        "ctf",
+        "writeup"
+      ],
+      "source": "Intigriti (CTF)",
+      "url": "https://medium.com/@securaji/intigriti-0921-xss-challenge-writeup-xss-through-namespace-confusion-5f307c8e8d44"
+    },
+    {
+      "id": "2026-wu-ctf-redpwn-blueprint",
+      "title": "【CTF】redpwnCTF 2019 Blueprint",
+      "summary": "原理理解用のCTF課題。実事例と対にして基礎を固めるためのペア教材。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-30",
+      "tags": [
+        "ctf",
+        "writeup"
+      ],
+      "source": "redpwnCTF (CTF)",
+      "url": "https://ctftime.org/writeup/16201"
+    },
+    {
+      "id": "2026-07-01-01",
+      "title": "OpenSSH に認証前リモートコード実行の脆弱性 (regreSSHion 亜種)",
+      "summary": "glibc ベースの Linux 上の sshd で、シグナルハンドラの競合により認証前 RCE が成立しうる。デフォルト設定が影響を受け、悪用は困難だが実証済み。LoginGraceTime を 0 にする緩和策が案内されている。",
+      "severity": "critical",
+      "cvss": 8.1,
+      "cve": "CVE-2026-XXXX",
+      "date": "2026-07-01",
+      "tags": [
+        "ssh",
+        "rce",
+        "linux",
+        "pre-auth"
+      ],
+      "source": "Qualys Security Advisory",
+      "url": "https://example.com/advisory"
+    },
+    {
+      "id": "2026-06-30-02",
+      "title": "主要 CMS プラグインに保存型 XSS、認証済み投稿者権限で任意 JS 実行",
+      "summary": "入力のサニタイズ漏れにより、投稿本文経由で管理画面に保存型 XSS を注入可能。徳丸本で扱う htmlspecialchars の第2引数 / エンコード文脈の典型例で、コンテキスト分離ができていないパターン。",
+      "severity": "high",
+      "cvss": 7.4,
+      "cve": "CVE-2026-YYYY",
+      "date": "2026-06-30",
+      "tags": [
+        "xss",
+        "web",
+        "cms",
+        "stored"
+      ],
+      "source": "Patchstack",
+      "url": "https://example.com/xss"
+    },
+    {
+      "id": "2026-06-29-03",
+      "title": "セッション固定化に関する新しい攻撃手法のwriteup公開",
+      "summary": "ログイン後にセッションIDを再発行しない実装を突く古典的なセッション固定化を、SPA + Cookie SameSite=Lax 環境で成立させる条件を整理した記事。bug bounty での報告例つき。",
+      "severity": "medium",
+      "cvss": 5.3,
+      "cve": null,
+      "date": "2026-06-29",
+      "tags": [
+        "session",
+        "web",
+        "writeup",
+        "bugbounty"
+      ],
+      "source": "researcher blog",
+      "url": "https://example.com/session-fixation"
+    },
+    {
+      "id": "2026-06-28-04",
+      "title": "情報処理安全確保支援士 制度改定に関するIPAの追加アナウンス",
+      "summary": "登録セキスペの更新要件と、2027年の試験再編に関する補足。キャリア観点のメモとして。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-06-28",
+      "tags": [
+        "career",
+        "ipa",
+        "japan"
+      ],
+      "source": "IPA",
+      "url": "https://example.com/ipa"
+    }
+  ]
+}
