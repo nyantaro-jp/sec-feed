@@ -1,12 +1,102 @@
 {
-  "updated": "2026-07-02T21:20:00+09:00",
+  "updated": "2026-07-06T17:50:06+09:00",
   "items": [
+    {
+      "id": "2026-07-01-loadmaster",
+      "title": "Progress Kemp LoadMaster に認証前RCE、実悪用中 (CVE-2026-8037, CVSS 9.8)",
+      "summary": "入力サニタイズ関数 escape_quotes() の未初期化ヒープ+null終端漏れにより、apiuserへ四重シングルクオートを送ると隣接チャンクのメタデータを破壊しrootでコマンド実行。API有効時のみ。6/29から悪用開始。bug bounty観点では『サニタイザ自体の実装欠陥がインジェクション経路を開く』典型で、入力→シェル文脈への流入を防ぐ境界処理の重要性を示す。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": "CVE-2026-8037",
+      "date": "2026-07-01",
+      "tags": [
+        "rce",
+        "pre-auth",
+        "command-injection",
+        "heap",
+        "web"
+      ],
+      "source": "watchTowr Labs / The Hacker News",
+      "url": "https://labs.watchtowr.com/enterprise-tech-in-shell-out-progress-kemp-loadmaster-uninitialized-heap-to-pre-auth-rce-cve-2026-8037/"
+    },
+    {
+      "id": "2026-07-01-sharepoint-deser",
+      "title": "Microsoft SharePoint に安全でないデシリアライゼーションRCE、KEV登録 (CVE-2026-45659, CVSS 8.8)",
+      "summary": "Site Member(標準の投稿者権限)を持つ認証済み攻撃者が、信頼できないデータのデシリアライズを悪用し任意コード実行。6/29から悪用開始、7/1にCISA KEV登録(是正期限7/4)。徳丸本でも触れるデシリアライゼーションのガジェットチェーン系で、認証済みでも低権限から到達できる点が要注意。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cve": "CVE-2026-45659",
+      "date": "2026-07-01",
+      "tags": [
+        "deserialization",
+        "rce",
+        "web",
+        "kev",
+        "sharepoint"
+      ],
+      "source": "CISA KEV / The Hacker News",
+      "url": "https://thehackernews.com/2026/07/sharepoint-rce-cve-2026-45659-added-to.html"
+    },
+    {
+      "id": "2026-06-30-simplehelp-authbypass",
+      "title": "SimpleHelp のOIDC認証バイパスでTechnician奪取、Djinn Stealer配布 (CVE-2026-48558, CVSS 10.0)",
+      "summary": "OIDCフローで偽造トークン内の任意IDクレームを受理し、未認証で特権Technicianセッションを取得。初回ログイン時にMFAを自己登録できる仕様のためMFAも回避。奪取後にTaskWeaver(Node.jsローダ)とDjinn Stealer(クラウド/AIツール/SSH/ウォレット等の認証情報窃取)を配布。約1000台が露出。bug bounty観点ではトークン検証不備(署名/issuer/claim検証欠落)による認可バイパスの好例。",
+      "severity": "critical",
+      "cvss": 10,
+      "cve": "CVE-2026-48558",
+      "date": "2026-06-30",
+      "tags": [
+        "auth",
+        "oidc",
+        "authn-bypass",
+        "kev",
+        "rce"
+      ],
+      "source": "The Hacker News / Help Net Security",
+      "url": "https://thehackernews.com/2026/06/attackers-exploit-simplehelp-cve-2026.html"
+    },
+    {
+      "id": "2026-07-03-fatfs",
+      "title": "組込み向けFatFsに7件の脆弱性、数百万デバイスに影響・上流未修正 (CVE-2026-6682等)",
+      "summary": "runZeroが、USB/SDのFAT/exFATを扱う小型ライブラリFatFsに7件を開示。最重要はFAT32マウント処理の整数オーバーフローCVE-2026-6682(CVSS 7.6)で、誤ったファイルサイズがread長として扱われメモリ破壊→コード実行に至りうる。ESP-IDF/STM32Cube/Zephyr/MicroPython等が採用。単独メンテナと連絡取れずJPCERT/CC経由でも応答なく、メモリ破壊系は上流未修正。サプライチェーン波及の典型。",
+      "severity": "high",
+      "cvss": 7.6,
+      "cve": "CVE-2026-6682",
+      "date": "2026-07-03",
+      "tags": [
+        "embedded",
+        "iot",
+        "integer-overflow",
+        "memory-corruption",
+        "supply-chain"
+      ],
+      "source": "runZero / The Hacker News",
+      "url": "https://thehackernews.com/2026/07/unpatched-flaws-disclosed-in-filesystem.html"
+    },
+    {
+      "id": "2026-07-02-chocopoc",
+      "title": "偽PoCリポジトリでリサーチャーを狙うChocoPoC RAT",
+      "summary": "話題のCVEを装ったGitHubのPython製PoCに、悪意ある依存パッケージを紛れ込ませて配布するサプライチェーン攻撃。マルウェア本体はPoC本体(EXPLOIT_POC.py等)の読み込みを検知して初めて起動する巧妙な回避を持ち、ブラウザ保存パスワード/Cookie/SSH鍵/暗号資産ウォレット等を窃取。YesWeHack×Sekoiaの共同分析。検証環境の隔離と依存関係の精査という基本の重要性を再確認させる話題。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-07-02",
+      "tags": [
+        "supply-chain",
+        "malware",
+        "poc",
+        "research",
+        "opsec"
+      ],
+      "source": "Sekoia / YesWeHack / The Hacker News",
+      "url": "https://thehackernews.com/2026/07/new-chocopoc-rat-targets-vulnerability.html"
+    },
     {
       "id": "2026-06-23-cve-unifi",
       "title": "Ubiquiti UniFi OS に認証前RCEの3段チェーン (CVSS 10.0, KEV登録・実悪用中)",
       "summary": "CVE-2026-34908/34909/34910 の3連鎖で認証前リモートコード実行が成立。各10.0で6/23にCISA KEV登録、実際に悪用が確認されている。境界機器の管理面が狙われる典型で、外向けUniFi管理ポートの露出見直しが急務。",
       "severity": "critical",
-      "cvss": 10.0,
+      "cvss": 10,
       "cve": "CVE-2026-34908",
       "date": "2026-06-23",
       "tags": [
