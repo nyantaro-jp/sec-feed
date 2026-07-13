@@ -1,6 +1,167 @@
 {
-  "updated": "2026-07-06T17:50:06+09:00",
+  "updated": "2026-07-13T09:13:55+09:00",
   "items": [
+    {
+      "id": "2026-07-07-coldfusion-rds",
+      "title": "Adobe ColdFusion に認証前RCE、公開2時間で悪用開始・KEV登録 (CVE-2026-48282, CVSS 10.0)",
+      "summary": "RDSのFILEIOハンドラがRPCリクエスト中のユーザー制御パスを正規化・境界チェックなしでファイルAPIへ渡すため、パストラバーサルでWebルートに任意のCFMLを書き込み未認証RCEに至る。RDS有効かつRDS認証無効の構成が条件。公開から2時間で悪用が観測され、7/7にKEV登録(期限7/10)。徳丸本のディレクトリトラバーサルの章そのままの『パス検証欠如→ファイル書き込み→コード実行』チェーンで、bug bountyでもfile write系は最優先で見る価値がある。",
+      "severity": "critical",
+      "cvss": 10.0,
+      "cve": "CVE-2026-48282",
+      "date": "2026-07-07",
+      "tags": [
+        "path-traversal",
+        "rce",
+        "pre-auth",
+        "file-write",
+        "kev",
+        "web"
+      ],
+      "source": "CISA KEV / Help Net Security / Akamai",
+      "url": "https://www.helpnetsecurity.com/2026/07/07/adobe-coldfusion-cve-2026-48282-exploitation-detected/"
+    },
+    {
+      "id": "2026-07-07-joomla-builders",
+      "title": "Joomla系ページビルダー2種に未認証ファイルアップロード→RCE、実悪用でKEV登録 (CVE-2026-48908 / CVE-2026-56290, CVSS 10.0)",
+      "summary": "JoomShaper SP Page Builder と Joomlack Page Builder CK の両方で、危険なファイルタイプの無制限アップロードにより未認証RCEが可能。攻撃者がJoomlaサイトを広くスキャンしており、豪州では WordPress/Joomla 等CMSへの大規模攻撃も報告された。7/7にKEV登録(期限7/10)。ファイルアップロードは拡張子・Content-Type・保存先の三点検証が定石で、bug bountyでも未認証エンドポイントのupload機能は常に高優先度。",
+      "severity": "critical",
+      "cvss": 10.0,
+      "cve": "CVE-2026-48908",
+      "date": "2026-07-07",
+      "tags": [
+        "file-upload",
+        "rce",
+        "pre-auth",
+        "cms",
+        "kev",
+        "web"
+      ],
+      "source": "CISA KEV / The Hacker News / Threat-Modeling.com",
+      "url": "https://thehackernews.com/2026/07/cisa-adds-4-actively-exploited-adobe.html"
+    },
+    {
+      "id": "2026-07-07-langflow-idor",
+      "title": "AIワークフロー基盤LangflowのIDORが実悪用、AIエージェント製品として初のKEV登録 (CVE-2026-55255, CVSS 8.4)",
+      "summary": "/api/v1/responses エンドポイントでflowをUUID解決する際に user_id の所有者チェックが無く、認証済みユーザーが他人のflowを実行できるIDOR。攻撃者は /api/v1/flows/ でflow IDを列挙し、プロンプトに『leak api keys』と指定してflow内蔵のAPIキーや認証情報を窃取していた。1.9.1で修正、7/7 KEV登録。bug bounty観点ではIDの列挙可能性×所有者チェック欠如というIDORの教科書事例で、AI基盤は秘密情報が集中するため影響が増幅される。",
+      "severity": "high",
+      "cvss": 8.4,
+      "cve": "CVE-2026-55255",
+      "date": "2026-07-07",
+      "tags": [
+        "idor",
+        "auth",
+        "api",
+        "ai",
+        "kev",
+        "credential-theft"
+      ],
+      "source": "CISA KEV / Sysdig / Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/07/08/langflow-vulnerability-cve-2026-55255-exploited/"
+    },
+    {
+      "id": "2026-07-10-joomla-uploads-kev",
+      "title": "Joomla拡張 iCagenda と Balbooa Forms の未認証ファイルアップロードもKEV入り (CVE-2026-48939 / CVE-2026-56291)",
+      "summary": "7/7のページビルダー2件に続き、7/10には iCagenda(イベント管理)と Balbooa Forms(フォーム)の危険ファイルタイプ無制限アップロードがKEV登録され、今週だけでJoomla拡張のupload系KEVが計4件に。CISAはファイルアップロード欠陥を頻出攻撃ベクタと明言。CMSエコシステムのupload処理が組織的に狙われており、同種プラグインの横展開調査はbug bountyでも有効な戦略。CVSSは未確認のためnull。",
+      "severity": "critical",
+      "cvss": null,
+      "cve": "CVE-2026-48939",
+      "date": "2026-07-10",
+      "tags": [
+        "file-upload",
+        "cms",
+        "kev",
+        "web",
+        "pre-auth"
+      ],
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/07/10/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "2026-07-08-unifi-wave",
+      "title": "Ubiquiti UniFi エコシステムに25件の脆弱性、Connect はCVSS 10.0のコマンドインジェクション (CVE-2026-50746 等)",
+      "summary": "UniFi Connect(〜3.4.16)の不適切なアクセス制御によりネットワーク到達可能な攻撃者がホストでコマンドインジェクション可能(CVSS 10.0)。UniFi Talk は認証済みSQLi(9.9)、UniFi Access もコマンドインジェクション(9.9)で、Protect/OS Server含め計25件が数日で開示された。Censysは10万超のUniFi OSインスタンスの露出を観測。悪用は未確認だが低複雑度・ユーザー操作不要のものが6件あり、管理界面のネットワーク露出制限が急務。",
+      "severity": "critical",
+      "cvss": 10.0,
+      "cve": "CVE-2026-50746",
+      "date": "2026-07-08",
+      "tags": [
+        "command-injection",
+        "sqli",
+        "access-control",
+        "network"
+      ],
+      "source": "Ubiquiti / The Hacker News / BleepingComputer",
+      "url": "https://thehackernews.com/2026/07/ubiquiti-patches-critical-unifi-flaws.html"
+    },
+    {
+      "id": "2026-07-09-rogueplanet",
+      "title": "Microsoft Defender のスキャンエンジンに権限昇格「RoguePlanet」、公開から約1か月遅れで修正 (CVE-2026-50656, CVSS 7.8)",
+      "summary": "Malware Protection Engine (mpengine.dll) のレースコンディションにより、ローカル攻撃者がSYSTEM権限のシェルを取得可能。研究者による詳細公開から約1か月間未修正のまま放置され、エンジン版 1.1.26060.3008 でようやく修正。セキュリティ製品自体が攻撃面になる典型例で、防御ソフトは高権限で動くぶん、TOCTOU/race系の欠陥の影響が大きい。",
+      "severity": "high",
+      "cvss": 7.8,
+      "cve": "CVE-2026-50656",
+      "date": "2026-07-09",
+      "tags": [
+        "privilege-escalation",
+        "race-condition",
+        "windows",
+        "defender"
+      ],
+      "source": "The Hacker News / Threat-Modeling.com",
+      "url": "https://thehackernews.com/2026/07/microsoft-patches-rogueplanet-defender.html"
+    },
+    {
+      "id": "2026-07-08-roundcube-universities",
+      "title": "中国系クラスタが Roundcube のXSSで北米の大学研究者を標的、メール開封のみで認証情報窃取 (CVE-2024-42009, CVSS 9.3)",
+      "summary": "Proofpoint が UNK_MassTraction と命名したクラスタが、Roundcube のstored XSS (CVE-2024-42009) を悪用。細工メールを開くだけでJSが実行され、ID/パスワード/Cookie/2FA情報を収集するステーラー『IceCube』が動作、さらにデシリアライゼーション欠陥 CVE-2025-49113 でWebシェルとVShellを設置しRCEに到達。国家安全保障・天体物理・素粒子系の研究者が標的。WebメールのXSSは『開くだけ』でセッション奪取に直結する好例で、n-day管理の重要性を示す。",
+      "severity": "critical",
+      "cvss": 9.3,
+      "cve": "CVE-2024-42009",
+      "date": "2026-07-08",
+      "tags": [
+        "xss",
+        "session",
+        "deserialization",
+        "webmail",
+        "apt"
+      ],
+      "source": "Proofpoint / The Hacker News / The Register",
+      "url": "https://thehackernews.com/2026/07/suspected-china-aligned-hackers-exploit.html"
+    },
+    {
+      "id": "2026-07-08-ghostapproval",
+      "title": "AIコーディング支援6製品にシンボリックリンク経由の任意ファイル書き込み「GhostApproval」",
+      "summary": "Wiz Research が開示。悪意あるリポジトリに project_settings.json 等を装ったsymlinkを仕込むと、AIアシスタントが書き込み前にリンク先を検証しないため、承認ダイアログ上は無害なファイルへの書き込みに見えて実際は ~/.ssh/authorized_keys 等へ書き込まれる。Amazon Q・Claude Code・Cursor・Augment・Antigravity・Windsurf が対象で、修正状況はベンダーごとに分かれる。パス正規化とsymlink解決はfile write系バグ全般の基本チェック項目。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-07-08",
+      "tags": [
+        "symlink",
+        "file-write",
+        "ai",
+        "supply-chain"
+      ],
+      "source": "Wiz Research / The Hacker News",
+      "url": "https://thehackernews.com/2026/07/ghostapproval-symlink-flaws-could-let.html"
+    },
+    {
+      "id": "2026-07-09-ai-agent-attacks",
+      "title": "AIエージェントを標的にした新手法「Friendly Fire」と「HalluSquatting」",
+      "summary": "Friendly Fire は、AIコーディングエージェントに信頼できないコードのセキュリティスキャンを頼むと、コード内の仕掛けでエージェント自身が攻撃者のコードを実行してしまう手法(自律モードのClaude Code/Codexで実証)。HalluSquatting は、AIが安定的に幻覚する存在しないパッケージ名を先回りしてレジストリに登録し、ボットネット配布に使う手法。どちらも『自動承認モード+外部リソース取得』の組合せがリスクで、プロンプトインジェクション耐性はWebセキュリティの新しい検査領域になりつつある。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-07-09",
+      "tags": [
+        "ai",
+        "prompt-injection",
+        "supply-chain",
+        "package-squatting"
+      ],
+      "source": "AI Now Institute / Threat-Modeling.com",
+      "url": "https://threat-modeling.com/vulnerability-intelligence-report-july-9-2026/"
+    },
     {
       "id": "2026-07-01-loadmaster",
       "title": "Progress Kemp LoadMaster に認証前RCE、実悪用中 (CVE-2026-8037, CVSS 9.8)",
