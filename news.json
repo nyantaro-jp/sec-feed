@@ -1,6 +1,185 @@
 {
-  "updated": "2026-07-13T09:13:55+09:00",
+  "updated": "2026-07-20T19:05:31+09:00",
   "items": [
+    {
+      "id": "2026-07-18-wp2shell-core",
+      "title": "WordPress 7.0.2 が未認証RCE『wp2shell』を修正、REST batchルート混同+SQLi連鎖 (CVE-2026-63030 / CVE-2026-60137)",
+      "summary": "WordPressコア本体(プラグイン不要)に、/wp-json/batch/v1 のバッチルート解決の取り違え(route confusion)とSQLインジェクションを連鎖させ、匿名リクエストからコード実行に至る欠陥。7.0.2・6.9.5・6.8.6で修正。技術詳細は伏せられたが、Patchstackは公開直後から悪用試行をログで観測。徳丸本のSQLi章にあるバインド未使用のクエリ組み立てが根因で、bug bounty観点では『内部ルーティングの解釈差＋パラメータのSQL文字列連結』というロジック混同の宝庫。REST APIのbatchエンドポイントは常に重点対象。",
+      "severity": "critical",
+      "cvss": null,
+      "cve": "CVE-2026-63030",
+      "date": "2026-07-18",
+      "tags": [
+        "sqli",
+        "rce",
+        "pre-auth",
+        "api",
+        "logic",
+        "web"
+      ],
+      "source": "WordPress.org / Patchstack / Rapid7",
+      "url": "https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-ff9f-jf42-662q"
+    },
+    {
+      "id": "2026-07-17-django-raster-sqli",
+      "title": "Django のPostGIS rasterルックアップにSQLインジェクション、実悪用中 (CVE-2026-1207, CVSS 8.3)",
+      "summary": "RasterField(PostGIS専用)のrasterルックアップで、band indexパラメータをバインドせずSQLへ直接埋め込むため、/?band= 等を制御できる攻撃者が任意SQLを注入可能。CrowdSec/カナダCCCSが継続的な実悪用を確認。4.2.28・5.2.11・6.0.2で修正。低権限からDBの読み書き削除に至り、徳丸本のプレースホルダ不使用そのもの。bug bountyでは数値パラメータでも埋め込み箇所を疑い、地理空間/レポート系エンドポイントは要チェック。",
+      "severity": "high",
+      "cvss": 8.3,
+      "cve": "CVE-2026-1207",
+      "date": "2026-07-17",
+      "tags": [
+        "sqli",
+        "web",
+        "orm",
+        "itw"
+      ],
+      "source": "CrowdSec / SecurityOnline / GitHub Advisory",
+      "url": "https://securityonline.info/django-sql-injection-cve-2026-1207/"
+    },
+    {
+      "id": "2026-07-16-sharepoint-58644-rce",
+      "title": "SharePoint に未認証寄りの重大デシリアライゼーションRCE、KEV追加 (CVE-2026-58644, CVSS 9.8)",
+      "summary": "オンプレSharePoint Server(Subscription/2019/2016)の信頼できないデータのデシリアライズにより、Site Owner相当で認証したネットワーク攻撃者が任意コードを注入・実行。7/16にCISA KEV追加。既報のCVE-2026-45659(CVSS8.8)と併せ、SharePointのdeser系が連続で実悪用に。IISマシンキー窃取→ViewState偽造で永続化する定番チェーンにつながり、bug bountyでも.NETのBinaryFormatter/ViewState周りは高配点ガジェット探索の的。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": "CVE-2026-58644",
+      "date": "2026-07-16",
+      "tags": [
+        "deserialization",
+        "rce",
+        "sharepoint",
+        "kev",
+        "web"
+      ],
+      "source": "CISA KEV / The Hacker News / SecurityWeek",
+      "url": "https://thehackernews.com/2026/07/cisa-adds-exploited-sharepoint-rce-zero.html"
+    },
+    {
+      "id": "2026-07-16-fortisandbox-cmdi",
+      "title": "Fortinet FortiSandbox のOSコマンドインジェクションが実悪用、KEV追加 (CVE-2026-39808, CVSS 9.1)",
+      "summary": "FortiSandbox 4.4.0〜4.4.8 のOSコマンドインジェクションで、条件下で任意OSコマンド実行が可能。もう1件のFortinet脆弱性(CVE-2026-25089, CVSS9.1)と共に7/16 KEV登録、CISAは7/19までの是正を要求。4.4.9で修正済み。管理系アプライアンスのコマンド実行は徳丸本のOSコマンド注入の典型で、bug bountyでも診断/アップロード/レポート機能のシェル呼び出し境界は重点対象。",
+      "severity": "critical",
+      "cvss": 9.1,
+      "cve": "CVE-2026-39808",
+      "date": "2026-07-16",
+      "tags": [
+        "command-injection",
+        "rce",
+        "kev",
+        "appliance"
+      ],
+      "source": "CISA KEV / Infosecurity Magazine / Fortinet PSIRT",
+      "url": "https://www.infosecurity-magazine.com/news/cisa-urgent-patch-fortinet/"
+    },
+    {
+      "id": "2026-07-15-kirki-account-takeover",
+      "title": "WordPressプラグイン Kirki のパスワードリセット欠陥で未認証管理者乗っ取り、実悪用 (CVE-2026-8206, CVSS 9.8)",
+      "summary": "Kirki(6.0.0〜6.0.6)のカスタムREST APIパスワードリセットが、アカウント登録済みメールではなく攻撃者が指定したメールへリセットリンクを送るため、対象ユーザー名+攻撃者メールを送るだけで管理者アカウントを奪取できる。6.0.7で修正。Wordfenceが24時間で多数のブロックを報告。約15万サイトに影響。bug bounty観点では『リセット先メールをリクエストで制御可能か』はaccount takeoverの一級チェック項目で、認証フローのパラメータ信頼が根因。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": "CVE-2026-8206",
+      "date": "2026-07-15",
+      "tags": [
+        "auth",
+        "account-takeover",
+        "password-reset",
+        "cms",
+        "web"
+      ],
+      "source": "BleepingComputer / Orca Security / Wordfence",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-kirki-flaw-exploited-to-hijack-wordpress-admin-accounts/"
+    },
+    {
+      "id": "2026-07-14-sonicwall-sma1000-ssrf",
+      "title": "SonicWall SMA1000 の未認証SSRFと管理者コマンド注入がゼロデイ悪用、KEV追加 (CVE-2026-15409 / CVE-2026-15410)",
+      "summary": "WorkPlaceインターフェースの未認証SSRF(CVE-2026-15409, CVSS10.0)で、リモート攻撃者がアプライアンスに任意先へのリクエストを送らせられる。加えて認証済み管理者による任意OSコマンド実行(CVE-2026-15410)も。Rapid7 MDRが実際の標的型ゼロデイ悪用を検知し7/14 KEV登録、是正期限は極めて短い。SSRFはbug bountyの花形で、内部メタデータ/管理APIへの到達可能性がキモ。境界機器の未認証SSRFはクラウド認証情報奪取に直結しうる。",
+      "severity": "critical",
+      "cvss": 10.0,
+      "cve": "CVE-2026-15409",
+      "date": "2026-07-14",
+      "tags": [
+        "ssrf",
+        "command-injection",
+        "pre-auth",
+        "kev",
+        "appliance"
+      ],
+      "source": "CISA KEV / Rapid7 / Tenable",
+      "url": "https://www.rapid7.com/blog/post/etr-rapid7-mdr-team-discovers-new-sonicwall-sma1000-zero-days-being-actively-exploited-cve-2026-15409-cve-2026-15410/"
+    },
+    {
+      "id": "2026-07-14-sharepoint-56164-authbypass",
+      "title": "SharePoint の認証欠落による特権昇格ゼロデイが実悪用、Patch Tuesdayで修正・KEV追加 (CVE-2026-56164)",
+      "summary": "SharePoint Serverの『重要機能の認証欠落(missing authentication)』により、未認証攻撃者がネットワーク経由・無操作で特権昇格。7/14のPatch Tuesdayで修正され同日KEV登録。ZDIは資格情報も操作も不要と指摘。bug bounty観点では、管理/内部機能に認証チェックが素で欠けている『broken access control』の典型で、隠しエンドポイントや未保護のadmin機能探索が有効。認証済み前提のAD FS特権昇格(CVE-2026-56155)と連鎖されうる。",
+      "severity": "high",
+      "cvss": null,
+      "cve": "CVE-2026-56164",
+      "date": "2026-07-14",
+      "tags": [
+        "auth",
+        "access-control",
+        "privilege-escalation",
+        "sharepoint",
+        "kev",
+        "web"
+      ],
+      "source": "CISA KEV / ZDI / BleepingComputer",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/07/14/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "2026-07-14-adfs-56155-eop",
+      "title": "Active Directory Federation Services に特権昇格ゼロデイ、実悪用でKEV追加 (CVE-2026-56155)",
+      "summary": "AD FSのDistributed Key Managerコンテナ周りのアクセス制御が粗く、ローカルの認証済み攻撃者が特権を昇格できる。7/14 KEV登録。ZDIはRCEと組み合わせて用いられ、ランサムウェア事例で頻出の連鎖と指摘。認証基盤の鍵管理領域の権限分離不足が根因で、フェデレーション(SSO/SAML/OIDC)基盤は署名鍵の窃取が最悪シナリオ。防御側はDKM ACLと鍵ローテーションを点検すべき。",
+      "severity": "high",
+      "cvss": null,
+      "cve": "CVE-2026-56155",
+      "date": "2026-07-14",
+      "tags": [
+        "privilege-escalation",
+        "auth",
+        "access-control",
+        "kev",
+        "identity"
+      ],
+      "source": "CISA KEV / ZDI / BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-july-2026-patch-tuesday-fixes-massive-570-flaws-3-zero-days/"
+    },
+    {
+      "id": "2026-07-14-legacyhive-0day",
+      "title": "Patch Tuesday直後にWindows未修正ゼロデイ『LegacyHive』のPoC公開、User Profile Serviceの特権昇格",
+      "summary": "研究者Nightmare Eclipseが7/14、Windows User Profile Service(SYSTEM権限)を悪用してローカル特権昇格するPoC『LegacyHive』を公開。標準ユーザーが攻撃者制御のレジストリハイブをロードさせ管理者ハイブへ到達する。CVE未採番・パッチ無し・フルパッチ機でも動作し、全サポート版に影響。ITWの報告は現時点で無く注意喚起段階だが、公開PoCがある点で監視必須。事実確認のためinfo/未確定寄りで掲載、CVSSはnull。",
+      "severity": "medium",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-07-14",
+      "tags": [
+        "privilege-escalation",
+        "windows",
+        "0day",
+        "poc",
+        "unverified"
+      ],
+      "source": "The Hacker News / SecurityWeek",
+      "url": "https://www.securityweek.com/nightmare-eclipse-drops-legacyhive-windows-zero-day/"
+    },
+    {
+      "id": "2026-07-13-cisco-ios-csrf",
+      "title": "Cisco IOS のクロスサイトリクエストフォージェリ(CSRF)がKEV追加 (CVE-2008-4128)",
+      "summary": "17年前のCisco IOS HTTPサーバのCSRF欠陥が、実悪用を根拠に7/13 CISA KEV入り。旧CVEでも境界機器で放置されていれば、管理者を騙して意図しない設定変更を行わせられる。徳丸本のCSRF章どおり、状態変更操作へのトークン欠如が本質。bug bounty観点では管理コンソール/IoT/ネットワーク機器のWeb UIはSameSite・トークン未実装が残りがちで、CSRFは今も有効な狙い目。古い機器の棚卸しが防御の要。",
+      "severity": "medium",
+      "cvss": null,
+      "cve": "CVE-2008-4128",
+      "date": "2026-07-13",
+      "tags": [
+        "csrf",
+        "kev",
+        "network-device",
+        "web"
+      ],
+      "source": "CISA KEV",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/07/13/cisa-adds-one-known-exploited-vulnerability-catalog"
+    },
     {
       "id": "2026-07-07-coldfusion-rds",
       "title": "Adobe ColdFusion に認証前RCE、公開2時間で悪用開始・KEV登録 (CVE-2026-48282, CVSS 10.0)",
@@ -203,7 +382,7 @@
       "title": "SimpleHelp のOIDC認証バイパスでTechnician奪取、Djinn Stealer配布 (CVE-2026-48558, CVSS 10.0)",
       "summary": "OIDCフローで偽造トークン内の任意IDクレームを受理し、未認証で特権Technicianセッションを取得。初回ログイン時にMFAを自己登録できる仕様のためMFAも回避。奪取後にTaskWeaver(Node.jsローダ)とDjinn Stealer(クラウド/AIツール/SSH/ウォレット等の認証情報窃取)を配布。約1000台が露出。bug bounty観点ではトークン検証不備(署名/issuer/claim検証欠落)による認可バイパスの好例。",
       "severity": "critical",
-      "cvss": 10,
+      "cvss": 10.0,
       "cve": "CVE-2026-48558",
       "date": "2026-06-30",
       "tags": [
@@ -257,7 +436,7 @@
       "title": "Ubiquiti UniFi OS に認証前RCEの3段チェーン (CVSS 10.0, KEV登録・実悪用中)",
       "summary": "CVE-2026-34908/34909/34910 の3連鎖で認証前リモートコード実行が成立。各10.0で6/23にCISA KEV登録、実際に悪用が確認されている。境界機器の管理面が狙われる典型で、外向けUniFi管理ポートの露出見直しが急務。",
       "severity": "critical",
-      "cvss": 10,
+      "cvss": 10.0,
       "cve": "CVE-2026-34908",
       "date": "2026-06-23",
       "tags": [
