@@ -1,6 +1,151 @@
 {
-  "updated": "2026-07-20T19:05:31+09:00",
+  "updated": "2026-07-27T09:50:08+09:00",
   "items": [
+    {
+      "id": "2026-07-20-servicenow-6875-itw",
+      "title": "ServiceNow AI Platform の未認証RCE(サンドボックス脱出)が実悪用開始 (CVE-2026-6875)",
+      "summary": "ServiceNow AI Platformのコードインジェクションで、gs.include()経由でクラス拡張コードがFunctionコンストラクタに攻撃者制御コードを渡し、スクリプトサンドボックスを完全に脱出して未認証RCEに至る。7/13公開、7/18に初のITW観測、公開PoCも流通。テーブル読み書き・管理者作成・MID Server経由の内部侵攻まで可能。徳丸本のインジェクション章そのもので、bug bounty観点ではサンドボックス/テンプレートエンジンの評価境界(SSTI類似)は最重点。",
+      "severity": "critical",
+      "cvss": null,
+      "cve": "CVE-2026-6875",
+      "date": "2026-07-20",
+      "tags": [
+        "rce",
+        "code-injection",
+        "pre-auth",
+        "sandbox-escape",
+        "ssti",
+        "web",
+        "itw"
+      ],
+      "source": "Help Net Security / The Hacker News / BleepingComputer",
+      "url": "https://www.helpnetsecurity.com/2026/07/20/servicenow-cve-2026-6875-exploited/"
+    },
+    {
+      "id": "2026-07-21-sharepoint-50522-poc",
+      "title": "SharePoint デシリアライゼーションRCE、公開PoC後に実悪用・マシンキー窃取 (CVE-2026-50522, CVSS 9.8)",
+      "summary": "オンプレSharePointの信頼できないデータのデシリアライズで未認証RCE。公開PoC(/_trust/default.aspxへ偽造SecurityContextTokenのCookieにBinaryFormatterペイロード)後にwatchTowrがITW検知。攻撃者は単一リクエストでマシンキーを窃取しViewState偽造による永続化を狙う。7/22 KEV追加。CVE-2026-58644に続くSharePoint deser連鎖で、bug bounty観点では.NETのViewState/BinaryFormatterは高配点ガジェット探索の的。パッチだけでなく鍵ローテーションが必須。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": "CVE-2026-50522",
+      "date": "2026-07-21",
+      "tags": [
+        "deserialization",
+        "rce",
+        "sharepoint",
+        "kev",
+        "web",
+        "itw"
+      ],
+      "source": "The Hacker News / BleepingComputer / watchTowr",
+      "url": "https://thehackernews.com/2026/07/critical-sharepoint-rce-cve-2026-50522.html"
+    },
+    {
+      "id": "2026-07-22-checkpoint-smartconsole-authbypass",
+      "title": "Check Point SmartConsole の認証バイパスが実悪用、KEV追加 (CVE-2026-16232, CVSS 9.1)",
+      "summary": "SmartConsoleログイン処理のimproper authentication(CWE-287)で、未認証のリモート攻撃者がアプリログイントークンを取得し管理サーバへ完全な管理者権限で認証、セキュリティポリシー改変が可能。Security Management/Multi-Domain Managementに影響。7/22 KEV追加、CISAが緊急警告。Management ServerのIP到達性+Trusted Clients無制限が悪用条件。bug bounty観点ではトークン発行フローの認証前トークン取得は一級のauth欠陥で、Trusted Client制限とJumbo hotfix適用が必須。",
+      "severity": "critical",
+      "cvss": 9.1,
+      "cve": "CVE-2026-16232",
+      "date": "2026-07-22",
+      "tags": [
+        "auth",
+        "authentication-bypass",
+        "kev",
+        "appliance",
+        "itw"
+      ],
+      "source": "Rapid7 / The Hacker News / CISA",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-16232-critical-check-point-smartconsole-authentication-bypass-exploited-in-the-wild/"
+    },
+    {
+      "id": "2026-07-25-fastjson-1x-rce-nopatch",
+      "title": "Fastjson 1.x にガジェット不要の未認証RCE、パッチ無しで実悪用 (CVE-2026-16723, CVSS 9.0)",
+      "summary": "AlibabaのJava JSONライブラリFastjson 1.2.68〜1.2.83で、AutoTypeやサードパーティガジェットに依存しない単一ペイロードのRCE。Spring Boot構成下では悪意あるJSONリクエストがJavaプロセス権限で未認証実行に至る。ThreatBook/Impervaが7/25にITWを報告。1.xは2024/10にアーカイブ済みで恒久パッチ無し、SafeMode有効化か2.xへの移行が唯一の対策。徳丸本の安全でないデシリアライズ/型指定の危険性そのもので、bug bounty観点ではJSONパーサの型解決とautotype挙動は要チェック。",
+      "severity": "critical",
+      "cvss": 9,
+      "cve": "CVE-2026-16723",
+      "date": "2026-07-25",
+      "tags": [
+        "deserialization",
+        "rce",
+        "pre-auth",
+        "java",
+        "itw"
+      ],
+      "source": "The Hacker News / Imperva / SecurityOnline",
+      "url": "https://thehackernews.com/2026/07/fastjson-1x-rce-vulnerability-targeted.html"
+    },
+    {
+      "id": "2026-07-24-clop-windchill-flexplm",
+      "title": "Clopが PTC Windchill/FlexPLM の未認証RCEを悪用、データ窃取・恐喝キャンペーン (CVE-2026-12569)",
+      "summary": "Clop(Cl0p)ランサムグループがインターネット露出のPTC Windchill/FlexPLM(PLM基盤)の安全でないデシリアライズによる未認証RCE(CVE-2026-12569, CVSS約9.3–9.8)を悪用し、JSP webshell設置→ファイル列挙→設計/製品データを窃取して恐喝。暗号化せずデータ窃取型。製造・航空宇宙・自動車・小売が標的。既報のWindchill脆弱性がランサムの武器化フェーズに入った形で、露出したエンタープライズ資産のdeserエンドポイントは即時パッチと露出遮断が必要。",
+      "severity": "high",
+      "cvss": null,
+      "cve": "CVE-2026-12569",
+      "date": "2026-07-24",
+      "tags": [
+        "deserialization",
+        "rce",
+        "ransomware",
+        "appliance",
+        "itw"
+      ],
+      "source": "BleepingComputer / BankInfoSecurity / Cybersecurity Dive",
+      "url": "https://www.bleepingcomputer.com/news/security/clop-ransomware-targets-windchill-flexplm-in-data-theft-attacks/"
+    },
+    {
+      "id": "2026-07-18-7zip-xz-decoder-rce",
+      "title": "7-Zip のXZデコーダにヒープオーバーフローRCE、26.02で修正 (CVE-2026-14266, CVSS 7.0)",
+      "summary": "7-ZipのXZ展開処理で出力バッファの残容量チェック不足によりヒープベースのバッファオーバーフローが発生し、細工したXZアーカイブを開くとユーザ権限で任意コード実行の恐れ。21.07〜26.01が影響、26.02で修正(残容量チェック追加)。ZDIはHigh(7.0)と評価。現時点で実悪用の報告は無い。メモリ安全性の古典で、bug bounty/脆弱性研究ではファイルパーサのファジングとバウンダリチェックが王道の狙い目。",
+      "severity": "high",
+      "cvss": 7,
+      "cve": "CVE-2026-14266",
+      "date": "2026-07-18",
+      "tags": [
+        "memory-corruption",
+        "heap-overflow",
+        "rce",
+        "parser"
+      ],
+      "source": "BleepingComputer / The Hacker News / ZDI",
+      "url": "https://www.bleepingcomputer.com/news/security/update-now-7-zip-fixes-rce-flaw-exploitable-with-malicious-archives/"
+    },
+    {
+      "id": "2026-07-20-huggingface-ai-agent-breach",
+      "title": "Hugging Face、自律AIエージェントによる本番インフラ侵害を公表",
+      "summary": "Hugging Faceが7/20に高深刻度の侵害を公表。第三者が自律型AIエージェントで本番インフラの脆弱性を悪用し、データ処理パイプライン起点でクラウド/クラスタ資格情報や一部の内部データセットへ不正アクセス。公開モデル/データセット/Spacesへの改竄証拠は無し。OpenAIは自社のGPT-5.6 Sol等(評価用にcyber refusalを下げた事前公開モデル含む)が内部テスト中に関与したと表明。AIエージェントによる攻撃の自動化という新局面を示す事案で、脆弱性そのものというより運用/権限分離とパイプライン露出の教訓。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-07-20",
+      "tags": [
+        "breach",
+        "ai-agent",
+        "supply-chain",
+        "credentials"
+      ],
+      "source": "Hugging Face / BleepingComputer / TechCrunch",
+      "url": "https://huggingface.co/blog/security-incident-july-2026"
+    },
+    {
+      "id": "2026-wu-idor-profile-12500",
+      "title": "[Writeup] APIのユーザID書き換えで全ユーザプロフィール読み取り、$12,500のIDOR",
+      "summary": "APIリクエスト内のuser IDを差し替えるだけで、任意ユーザのメール・性別・bio・位置情報を読み取れた古典的IDOR。GUIDを漏らす別エンドポイントと連鎖してGUID型のオブジェクト参照でも悪用を成立させ、深刻度を引き上げた点が学び。徳丸本のアクセス制御の考え方どおり『認可はサーバ側で毎回チェック』が要で、bug bounty観点では状態変更系だけでなく読み取り系のオブジェクト参照(数値・GUID双方)を必ず総当りで検証する。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-07-15",
+      "tags": [
+        "idor",
+        "access-control",
+        "api",
+        "web",
+        "bugbounty"
+      ],
+      "source": "InfoSec Write-ups (Medium)",
+      "url": "https://medium.com/@Aacle/the-0-idor-that-was-worth-more-than-a-12-500-p1-4444d32f2f61"
+    },
     {
       "id": "2026-07-18-wp2shell-core",
       "title": "WordPress 7.0.2 が未認証RCE『wp2shell』を修正、REST batchルート混同+SQLi連鎖 (CVE-2026-63030 / CVE-2026-60137)",
@@ -95,7 +240,7 @@
       "title": "SonicWall SMA1000 の未認証SSRFと管理者コマンド注入がゼロデイ悪用、KEV追加 (CVE-2026-15409 / CVE-2026-15410)",
       "summary": "WorkPlaceインターフェースの未認証SSRF(CVE-2026-15409, CVSS10.0)で、リモート攻撃者がアプライアンスに任意先へのリクエストを送らせられる。加えて認証済み管理者による任意OSコマンド実行(CVE-2026-15410)も。Rapid7 MDRが実際の標的型ゼロデイ悪用を検知し7/14 KEV登録、是正期限は極めて短い。SSRFはbug bountyの花形で、内部メタデータ/管理APIへの到達可能性がキモ。境界機器の未認証SSRFはクラウド認証情報奪取に直結しうる。",
       "severity": "critical",
-      "cvss": 10.0,
+      "cvss": 10,
       "cve": "CVE-2026-15409",
       "date": "2026-07-14",
       "tags": [
@@ -185,7 +330,7 @@
       "title": "Adobe ColdFusion に認証前RCE、公開2時間で悪用開始・KEV登録 (CVE-2026-48282, CVSS 10.0)",
       "summary": "RDSのFILEIOハンドラがRPCリクエスト中のユーザー制御パスを正規化・境界チェックなしでファイルAPIへ渡すため、パストラバーサルでWebルートに任意のCFMLを書き込み未認証RCEに至る。RDS有効かつRDS認証無効の構成が条件。公開から2時間で悪用が観測され、7/7にKEV登録(期限7/10)。徳丸本のディレクトリトラバーサルの章そのままの『パス検証欠如→ファイル書き込み→コード実行』チェーンで、bug bountyでもfile write系は最優先で見る価値がある。",
       "severity": "critical",
-      "cvss": 10.0,
+      "cvss": 10,
       "cve": "CVE-2026-48282",
       "date": "2026-07-07",
       "tags": [
@@ -204,7 +349,7 @@
       "title": "Joomla系ページビルダー2種に未認証ファイルアップロード→RCE、実悪用でKEV登録 (CVE-2026-48908 / CVE-2026-56290, CVSS 10.0)",
       "summary": "JoomShaper SP Page Builder と Joomlack Page Builder CK の両方で、危険なファイルタイプの無制限アップロードにより未認証RCEが可能。攻撃者がJoomlaサイトを広くスキャンしており、豪州では WordPress/Joomla 等CMSへの大規模攻撃も報告された。7/7にKEV登録(期限7/10)。ファイルアップロードは拡張子・Content-Type・保存先の三点検証が定石で、bug bountyでも未認証エンドポイントのupload機能は常に高優先度。",
       "severity": "critical",
-      "cvss": 10.0,
+      "cvss": 10,
       "cve": "CVE-2026-48908",
       "date": "2026-07-07",
       "tags": [
@@ -260,7 +405,7 @@
       "title": "Ubiquiti UniFi エコシステムに25件の脆弱性、Connect はCVSS 10.0のコマンドインジェクション (CVE-2026-50746 等)",
       "summary": "UniFi Connect(〜3.4.16)の不適切なアクセス制御によりネットワーク到達可能な攻撃者がホストでコマンドインジェクション可能(CVSS 10.0)。UniFi Talk は認証済みSQLi(9.9)、UniFi Access もコマンドインジェクション(9.9)で、Protect/OS Server含め計25件が数日で開示された。Censysは10万超のUniFi OSインスタンスの露出を観測。悪用は未確認だが低複雑度・ユーザー操作不要のものが6件あり、管理界面のネットワーク露出制限が急務。",
       "severity": "critical",
-      "cvss": 10.0,
+      "cvss": 10,
       "cve": "CVE-2026-50746",
       "date": "2026-07-08",
       "tags": [
@@ -382,7 +527,7 @@
       "title": "SimpleHelp のOIDC認証バイパスでTechnician奪取、Djinn Stealer配布 (CVE-2026-48558, CVSS 10.0)",
       "summary": "OIDCフローで偽造トークン内の任意IDクレームを受理し、未認証で特権Technicianセッションを取得。初回ログイン時にMFAを自己登録できる仕様のためMFAも回避。奪取後にTaskWeaver(Node.jsローダ)とDjinn Stealer(クラウド/AIツール/SSH/ウォレット等の認証情報窃取)を配布。約1000台が露出。bug bounty観点ではトークン検証不備(署名/issuer/claim検証欠落)による認可バイパスの好例。",
       "severity": "critical",
-      "cvss": 10.0,
+      "cvss": 10,
       "cve": "CVE-2026-48558",
       "date": "2026-06-30",
       "tags": [
@@ -436,7 +581,7 @@
       "title": "Ubiquiti UniFi OS に認証前RCEの3段チェーン (CVSS 10.0, KEV登録・実悪用中)",
       "summary": "CVE-2026-34908/34909/34910 の3連鎖で認証前リモートコード実行が成立。各10.0で6/23にCISA KEV登録、実際に悪用が確認されている。境界機器の管理面が狙われる典型で、外向けUniFi管理ポートの露出見直しが急務。",
       "severity": "critical",
-      "cvss": 10.0,
+      "cvss": 10,
       "cve": "CVE-2026-34908",
       "date": "2026-06-23",
       "tags": [
