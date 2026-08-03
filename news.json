@@ -1,6 +1,264 @@
 {
-  "updated": "2026-07-27T09:50:08+09:00",
+  "updated": "2026-08-03T23:43:02+09:00",
   "items": [
+    {
+      "id": "2026-07-27-velocloud-16812-itw",
+      "title": "Arista VeloCloud Orchestrator On-Prem に未認証OSコマンドインジェクション(CVSS 10.0)、ゼロデイ実悪用 (CVE-2026-16812)",
+      "summary": "SD-WAN管理基盤VeloCloud Orchestrator On-Premのweb UIで、認証情報不要・ネットワーク到達性のみで任意OSコマンドを実行できる最大深刻度の欠陥。攻撃者は公開オーケストレータ端点をスキャンしHTTP POST/GETでペイロードを投下、永続化や横展開に利用。7/27 Arista SA-0144公開と同日にCISA KEV追加。Hosted/Dedicated版は事前パッチ済み。徳丸本のOSコマンドインジェクション章の典型で、bug bounty観点では管理系Web UIのコマンド構築箇所(system/exec呼び出し)が最重点。",
+      "severity": "critical",
+      "cvss": 10,
+      "cve": "CVE-2026-16812",
+      "date": "2026-07-27",
+      "tags": [
+        "command-injection",
+        "rce",
+        "pre-auth",
+        "sd-wan",
+        "kev",
+        "web",
+        "itw"
+      ],
+      "source": "The Hacker News / BleepingComputer / CISA",
+      "url": "https://thehackernews.com/2026/07/attackers-exploit-arista-velocloud.html"
+    },
+    {
+      "id": "2026-07-29-cisco-fmc-20316-hardcoded",
+      "title": "Cisco Secure Firewall Management Center にハードコードパスワード、実悪用でKEV追加 (CVE-2026-20316, CVSS 8.9)",
+      "summary": "FMCアプライアンスに全インストール共通の組み込み低権限アカウントとハードコードされた資格情報が存在し、未認証のリモート攻撃者がログイン可能。ファイアウォールルール・VPN設定・機器インベントリ等の偵察に加え、権限昇格や横展開の足がかりになる。7/29 KEV追加、FCEB是正期限8/1。徳丸本の認証情報管理の失敗そのもので、bug bounty観点ではデフォルト/組み込み資格情報とバックドアアカウントの発見は高配点。",
+      "severity": "high",
+      "cvss": 8.9,
+      "cve": "CVE-2026-20316",
+      "date": "2026-07-29",
+      "tags": [
+        "auth",
+        "hardcoded-credentials",
+        "appliance",
+        "kev",
+        "itw"
+      ],
+      "source": "CISA / GBHackers / Horizon3",
+      "url": "https://gbhackers.com/cisa-adds-cisco-secure-firewall-management-flaw/"
+    },
+    {
+      "id": "2026-07-27-fortios-68686-symlink",
+      "title": "FortiOS のパッチバイパスによる機密情報露出、KEV追加 (CVE-2025-68686, CVSS 5.3)",
+      "summary": "シンボリックリンク永続化を防ぐパッチを迂回する二次的欠陥で、細工したHTTPリクエストにより情報が露出。ただし単独では成立せず、CVE-2022-42475/2023-27997/2024-21762等でファイルシステム侵害済みの端末が前提。7/27 KEV追加。bug bounty観点では、パッチ後も残る回帰・迂回経路(patch bypass)の探索と、既知侵害端末の後処理不備が論点。旧版の放置端末に刺さる典型なので早期の棚卸しとアップグレードが必要。",
+      "severity": "medium",
+      "cvss": 5.3,
+      "cve": "CVE-2025-68686",
+      "date": "2026-07-27",
+      "tags": [
+        "info-disclosure",
+        "patch-bypass",
+        "fortios",
+        "kev",
+        "itw"
+      ],
+      "source": "CISA / Cybersecurity News / Tenable",
+      "url": "https://cybersecuritynews.com/fortinet-fortios-vulnerability-exploited/"
+    },
+    {
+      "id": "2026-07-29-rails-activestorage-66066",
+      "title": "Rails Active Storage の未認証・任意ファイル読み取り(RCE可能性), libvips経由 (CVE-2026-66066, CVSS 9.5)",
+      "summary": "load_defaults 7.0以降でActive Storageが未信頼アップロードをlibvipsの「unfuzzed」ローダを無効化せず渡すため、細工画像のアップロード＋variant生成で未認証攻撃者がサーバ上の任意ファイルを読み取れる。secret_key_base・DB資格情報・クラウドキー等が漏れRCEに連鎖しうる。影響はRails 7.0.0〜8.1.3の広範囲、7/29に協調公開(EthiackとGMO Flatt Securityが報告)。徳丸本のファイルアクセス制御/ライブラリ境界の話で、bug bounty観点では画像処理パイプライン(ImageMagick/libvips)のSSRF・LFIは常に高配点。要secret全ローテーション。",
+      "severity": "critical",
+      "cvss": 9.5,
+      "cve": "CVE-2026-66066",
+      "date": "2026-07-29",
+      "tags": [
+        "lfi",
+        "file-read",
+        "rce",
+        "pre-auth",
+        "image-processing",
+        "web"
+      ],
+      "source": "The Hacker News / Rapid7 / Rails Security Advisory",
+      "url": "https://thehackernews.com/2026/07/critical-rails-flaw-could-let.html"
+    },
+    {
+      "id": "2026-07-27-vbulletin-61511-poc",
+      "title": "vBulletin 5.x/6.x の未認証RCE、公開PoCがeval到達 (CVE-2026-61511)",
+      "summary": "テンプレートランタイムのvB5_Template_Runtime::runMaths()経由で、訪問者が制御するテンプレート値がPHP eval()に到達し未認証RCEに至る。6/25報告、7/1に6.2.2で修正、7/27 SSDが対話型PoC付きで公開(スクリプトは1文字の誤りがあるが自明に修正可能)。7/27時点でITW未確認・KEV未登録。徳丸本のインジェクション/テンプレートエンジン評価の危険性で、bug bounty観点ではSSTI(サーバサイドテンプレートインジェクション)は最重点クラス。自己ホスト運用は要パッチ。",
+      "severity": "high",
+      "cvss": null,
+      "cve": "CVE-2026-61511",
+      "date": "2026-07-27",
+      "tags": [
+        "ssti",
+        "rce",
+        "pre-auth",
+        "template-injection",
+        "php",
+        "web"
+      ],
+      "source": "The Hacker News / BleepingComputer / SecurityOnline",
+      "url": "https://thehackernews.com/2026/07/public-exploit-released-for-patched.html"
+    },
+    {
+      "id": "2026-08-02-nable-ncentral-18577-itw",
+      "title": "N-able N-central の認証バイパス実悪用、初回パッチ不完全でサーバ乗っ取り (CVE-2026-18577)",
+      "summary": "RMMのN-centralで既知CVE-2026-18556のパッチを迂回する第二の悪用手法が判明し、7月下旬から実悪用。攻撃者はアカウント乗っ取り→Take Controlで配下端末へ到達→Cloudflare Tunnelをサービス登録し再起動後も存続する永続化を実施。8/2にbuild 2026.3.1.7が唯一の非該当版として提供、影響は全旧版に拡大。徳丸本の認証・セッション管理の話で、bug bounty観点では不完全パッチ後の回帰(patch bypass)とMSP系一極集中基盤の連鎖リスクが要点。",
+      "severity": "critical",
+      "cvss": null,
+      "cve": "CVE-2026-18577",
+      "date": "2026-08-02",
+      "tags": [
+        "auth",
+        "authentication-bypass",
+        "patch-bypass",
+        "rmm",
+        "itw"
+      ],
+      "source": "The Hacker News / Huntress / N-able",
+      "url": "https://thehackernews.com/2026/08/n-able-says-attackers-take-over-n.html"
+    },
+    {
+      "id": "2026-07-27-teamcity-63077-rce",
+      "title": "JetBrains TeamCity On-Premises に未認証RCE(デシリアライズ), CVSS 9.8 (CVE-2026-63077)",
+      "summary": "エージェントポーリングプロトコルの信頼できないデータのデシリアライズで、HTTP(S)到達可能な未認証攻撃者が認証チェックを回避しサーバプロセス権限で任意OSコマンドを実行。保存資格情報の窃取やCI/CDパイプライン汚染に直結する。7/27公開、2025.11.7/2026.1.3で修正。公開時点で実悪用は未確認だがCI基盤はソース・ビルドへの枢軸点。徳丸本の安全でないデシリアライズで、bug bounty観点では認証前に触れるデシリアライズ経路が最高配点クラス。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": "CVE-2026-63077",
+      "date": "2026-07-27",
+      "tags": [
+        "deserialization",
+        "rce",
+        "pre-auth",
+        "ci-cd",
+        "web"
+      ],
+      "source": "The Hacker News / Rapid7 / Help Net Security",
+      "url": "https://thehackernews.com/2026/07/critical-teamcity-flaw-could-let.html"
+    },
+    {
+      "id": "2026-07-29-vmware-vcenter-59309-59310",
+      "title": "VMware vCenter に認証バイパス＋任意コード実行の2連弾, いずれもCVSS 9.8 (CVE-2026-59309/59310)",
+      "summary": "Broadcom VMSA-2026-0006。CVE-2026-59309はvCenter Directory Serviceの認証バイパスで未認証攻撃者が管理面へ不正アクセス、CVE-2026-59310はSyslogサーバのディレクトリトラバーサルで任意コード実行に至る。ワークアラウンド無しでパッチ必須。ハイパーバイザ管理面の掌握は仮想基盤全体の掌握を意味する。bug bounty観点では、認証サービスのバイパスとパストラバーサル→RCEの連鎖は典型の高配点コンボ。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": "CVE-2026-59309",
+      "date": "2026-07-29",
+      "tags": [
+        "auth",
+        "authentication-bypass",
+        "path-traversal",
+        "rce",
+        "web"
+      ],
+      "source": "The Hacker News / Rapid7 / Broadcom",
+      "url": "https://thehackernews.com/2026/07/three-critical-vmware-flaws-allow-auth.html"
+    },
+    {
+      "id": "2026-07-30-solarwinds-whd-28323-saml",
+      "title": "SolarWinds Web Help Desk のSAML認証バイパス, CVSS 9.8 (CVE-2026-28323)",
+      "summary": "SAML 2.0 SSO利用時にSAML認証レスポンスの処理・検証に不備があり、攻撃者が有効な資格情報無しで正規ユーザーになりすまし可能。2026.2.1(7/30)で修正、同版はDoS(CVE-2026-28299, CVSS 8.2)も併せて対応。徳丸本のSAML/SSOの署名検証の話で、bug bounty観点ではSAMLレスポンスの署名検証欠落・XMLラッピング・assertion改ざんはフェデレーション認証の定番バグクラス。SAML利用構成は要更新。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": "CVE-2026-28323",
+      "date": "2026-07-30",
+      "tags": [
+        "auth",
+        "authentication-bypass",
+        "saml",
+        "sso",
+        "web"
+      ],
+      "source": "The Hacker News / BleepingComputer / Arctic Wolf",
+      "url": "https://cybersecuritynews.com/solarwinds-flaw-bypass-web-help-desk-saml-login/"
+    },
+    {
+      "id": "2026-07-28-keycloak-17059-idor",
+      "title": "Keycloak Admin REST APIにオブジェクトレベル認可欠陥(IDOR類似), CVSS 6.5 (CVE-2026-17059)",
+      "summary": "role-usersエンドポイントがper-userの閲覧フィルタを迂回し、query-users/view-realm権限しか持たない制限付き管理者が、閲覧を許されたロールのメンバー全員のユーザー名・メール・氏名・アカウント状態等の完全レコードを取得できる。CWE-639のブロークンオブジェクトレベル認可。7/18報告、7/28に26.7.0で修正(Escape Research発見)。まさにbug bounty最頻出のIDOR/BOLA案件で、リスト系エンドポイントが主フィルタを回避する設計ミスは要注目。",
+      "severity": "medium",
+      "cvss": 6.5,
+      "cve": "CVE-2026-17059",
+      "date": "2026-07-28",
+      "tags": [
+        "idor",
+        "bola",
+        "broken-access-control",
+        "auth",
+        "web",
+        "api"
+      ],
+      "source": "GBHackers / Escape Research / Red Hat Bugzilla",
+      "url": "https://escape.tech/blog/escape-research-pii-disclosure-keycloak-cve-2026-17059/"
+    },
+    {
+      "id": "2026-08-01-ta488-owa-halfclick-owareaper",
+      "title": "TA488 が Outlook「ハーフクリック」を悪用し永続バックドアOWAReaperを設置 (CVE-2026-42897 系XSS)",
+      "summary": "OWAのXSS(CVE-2026-42897, CVSS 8.1)を突く攻撃で、悪意メールを開くだけの最小操作でブラウザセッション内の任意JS実行→ブラウザベース実装OWAReaperによる永続化に至る。添付やリンク不要でメールを開くだけという点が検知回避性を高める。政府・通信・金融・航空宇宙を標的化。徳丸本のXSS/DOM実行境界の話で、bug bounty観点ではメールクライアントのHTMLサニタイズ不備とストアドXSSは高インパクト。要Exchange更新。",
+      "severity": "high",
+      "cvss": 8.1,
+      "cve": "CVE-2026-42897",
+      "date": "2026-08-01",
+      "tags": [
+        "xss",
+        "stored-xss",
+        "owa",
+        "exchange",
+        "web",
+        "itw"
+      ],
+      "source": "GBHackers / The Hacker News",
+      "url": "https://gbhackers.com/outlook-half-click-flaw/"
+    },
+    {
+      "id": "2026-07-15-legacyhive-profsvc-0day-poc",
+      "title": "Patch Tuesday直後にWindows ProfSvcのゼロデイPoC「LegacyHive」公開(権限昇格)",
+      "summary": "研究者Chaotic EclipseがUser Profile Service(ProfSvc)の欠陥PoC「LegacyHive」を7月Patch Tuesdayの1時間未満で公開。認証済み攻撃者が他ユーザーのレジストリハイブをロードでき権限昇格に繋がる。最新更新適用済みの全サポート版で機能するとされる。同月MSは記録的な622件を修正し、SharePoint/ADFSの2件が実悪用として警告。bug bountyというよりローカル権限昇格/レジストリ悪用の解説枠で、パッチ後も残る設計面の課題として要注視(未確認情報を含むため注意)。",
+      "severity": "medium",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-07-15",
+      "tags": [
+        "privilege-escalation",
+        "windows",
+        "0day",
+        "writeup",
+        "lpe"
+      ],
+      "source": "The Hacker News / IT-Connect",
+      "url": "https://thehackernews.com/2026/07/researcher-drops-new-windows-zero-day.html"
+    },
+    {
+      "id": "2026-07-31-deepseek-hermes-autonomous-attacks",
+      "title": "DeepSeekを推論エンジンにした自律攻撃エージェント「Hermes」をUnit 42が観測",
+      "summary": "中国語話者の攻撃者がオープンソースのHermes AgentにDeepSeekを組み込み、Telegram経由の指示とFOFA連携で460超の標的に自律的に探索・エクスプロイト選定・攻撃を試行。Hermesが自ホームディレクトリをうっかりWeb公開しAPIキー・攻撃スクリプト・標的リスト・攻撃ログが露出して発覚。観測範囲では侵害成功は無し。脆弱性そのものではなく攻撃自動化の潮流を示すinfo枠だが、bug bounty/防御側ともにAI駆動の攻撃面拡大として要把握。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-07-31",
+      "tags": [
+        "ai-security",
+        "offensive-ai",
+        "threat-intel",
+        "writeup"
+      ],
+      "source": "The Hacker News / BleepingComputer / Unit 42",
+      "url": "https://thehackernews.com/2026/07/chinese-hacker-commands-deepseek-via.html"
+    },
+    {
+      "id": "2026-wu-idor-profile-12500-p1",
+      "title": "[Writeup] トークン保持のままuser_id差し替えで他人プロフィール取得のIDOR($12,500 P1相当)",
+      "summary": "自分の認証トークンを保持したままAPIのuser_idを差し替えるだけで、任意ユーザーのメール・性別・bio・位置情報を読めた古典的IDOR。オブジェクト参照に対する認可チェック欠如という王道パターンで、$12,500 P1級の評価。徳丸本のアクセス制御の話そのもので、bug bounty観点では数値/連番IDの直接参照とレスポンス差分観察が初手。列挙対策(UUID化＋サーバ側認可)が本質的対策。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-07-28",
+      "tags": [
+        "idor",
+        "bola",
+        "broken-access-control",
+        "writeup",
+        "bug-bounty",
+        "api"
+      ],
+      "source": "InfoSec Write-ups (Medium)",
+      "url": "https://medium.com/@Aacle/the-0-idor-that-was-worth-more-than-a-12-500-p1-4444d32f2f61"
+    },
     {
       "id": "2026-07-20-servicenow-6875-itw",
       "title": "ServiceNow AI Platform の未認証RCE(サンドボックス脱出)が実悪用開始 (CVE-2026-6875)",
@@ -812,172 +1070,6 @@
       ],
       "source": "PortSwigger Research",
       "url": "https://portswigger.net/research/practical-web-cache-poisoning"
-    },
-    {
-      "id": "2026-wu-race-statemachine",
-      "title": "レース条件: Smashing the State Machine (PortSwigger)",
-      "summary": "single-packet attack等でリクエストの並行処理の隙を突くレース条件。状態機械の競合を安定して再現する手法。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "race",
-        "web",
-        "writeup"
-      ],
-      "source": "PortSwigger Research",
-      "url": "https://portswigger.net/research/smashing-the-state-machine"
-    },
-    {
-      "id": "2026-wu-smuggling-desync",
-      "title": "リクエストスマグリング: HTTP Desync Attacks (PortSwigger)",
-      "summary": "CL.TE/TE.CL のフロント/バック解釈差を突くリクエストスマグリング。PayPal等で高額報奨。検知から悪用までの手順を提示。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "smuggling",
-        "web",
-        "writeup"
-      ],
-      "source": "PortSwigger Research",
-      "url": "https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn"
-    },
-    {
-      "id": "2026-wu-jwt-algconfusion",
-      "title": "JWT: アルゴリズム混同攻撃 (PortSwigger Academy)",
-      "summary": "RS256公開鍵をHS256の秘密鍵として使わせる署名検証バイパス。鍵の役割取り違えという認証実装の落とし穴。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "jwt",
-        "auth",
-        "web",
-        "writeup"
-      ],
-      "source": "PortSwigger Academy",
-      "url": "https://portswigger.net/web-security/jwt/algorithm-confusion"
-    },
-    {
-      "id": "2026-wu-graphql-idor",
-      "title": "GraphQL: IDOR + バッチングによる認可バイパス",
-      "summary": "オブジェクト単位の認可欠落をGraphQLのバッチクエリで大量に突くIDOR。認可はオブジェクト単位で抜けるという原則の実例。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "idor",
-        "graphql",
-        "auth",
-        "web",
-        "writeup"
-      ],
-      "source": "InfoSec Write-ups",
-      "url": "https://infosecwriteups.com/graphql-security-how-i-found-and-exploited-critical-idor-and-authorization-bypass-in-a-42ab78e13642"
-    },
-    {
-      "id": "2026-wu-ctf-intigriti-mxss",
-      "title": "【CTF】Intigriti 0921 XSS: 名前空間混乱による mXSS",
-      "summary": "mXSSの原理をCTFで再現。実バウンティのDOMPurify bypassと原理がペアになる練習用。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "xss",
-        "mxss",
-        "ctf",
-        "writeup"
-      ],
-      "source": "Intigriti (CTF)",
-      "url": "https://medium.com/@securaji/intigriti-0921-xss-challenge-writeup-xss-through-namespace-confusion-5f307c8e8d44"
-    },
-    {
-      "id": "2026-wu-ctf-redpwn-blueprint",
-      "title": "【CTF】redpwnCTF 2019 Blueprint",
-      "summary": "原理理解用のCTF課題。実事例と対にして基礎を固めるためのペア教材。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "ctf",
-        "writeup"
-      ],
-      "source": "redpwnCTF (CTF)",
-      "url": "https://ctftime.org/writeup/16201"
-    },
-    {
-      "id": "2026-07-01-01",
-      "title": "OpenSSH に認証前リモートコード実行の脆弱性 (regreSSHion 亜種)",
-      "summary": "glibc ベースの Linux 上の sshd で、シグナルハンドラの競合により認証前 RCE が成立しうる。デフォルト設定が影響を受け、悪用は困難だが実証済み。LoginGraceTime を 0 にする緩和策が案内されている。",
-      "severity": "critical",
-      "cvss": 8.1,
-      "cve": "CVE-2026-XXXX",
-      "date": "2026-07-01",
-      "tags": [
-        "ssh",
-        "rce",
-        "linux",
-        "pre-auth"
-      ],
-      "source": "Qualys Security Advisory",
-      "url": "https://example.com/advisory"
-    },
-    {
-      "id": "2026-06-30-02",
-      "title": "主要 CMS プラグインに保存型 XSS、認証済み投稿者権限で任意 JS 実行",
-      "summary": "入力のサニタイズ漏れにより、投稿本文経由で管理画面に保存型 XSS を注入可能。徳丸本で扱う htmlspecialchars の第2引数 / エンコード文脈の典型例で、コンテキスト分離ができていないパターン。",
-      "severity": "high",
-      "cvss": 7.4,
-      "cve": "CVE-2026-YYYY",
-      "date": "2026-06-30",
-      "tags": [
-        "xss",
-        "web",
-        "cms",
-        "stored"
-      ],
-      "source": "Patchstack",
-      "url": "https://example.com/xss"
-    },
-    {
-      "id": "2026-06-29-03",
-      "title": "セッション固定化に関する新しい攻撃手法のwriteup公開",
-      "summary": "ログイン後にセッションIDを再発行しない実装を突く古典的なセッション固定化を、SPA + Cookie SameSite=Lax 環境で成立させる条件を整理した記事。bug bounty での報告例つき。",
-      "severity": "medium",
-      "cvss": 5.3,
-      "cve": null,
-      "date": "2026-06-29",
-      "tags": [
-        "session",
-        "web",
-        "writeup",
-        "bugbounty"
-      ],
-      "source": "researcher blog",
-      "url": "https://example.com/session-fixation"
-    },
-    {
-      "id": "2026-06-28-04",
-      "title": "情報処理安全確保支援士 制度改定に関するIPAの追加アナウンス",
-      "summary": "登録セキスペの更新要件と、2027年の試験再編に関する補足。キャリア観点のメモとして。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-28",
-      "tags": [
-        "career",
-        "ipa",
-        "japan"
-      ],
-      "source": "IPA",
-      "url": "https://example.com/ipa"
     }
   ]
-}
+    }
