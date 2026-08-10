@@ -1,6 +1,121 @@
 {
-  "updated": "2026-08-03T23:43:02+09:00",
+  "updated": "2026-08-10T14:40:01+09:00",
   "items": [
+    {
+      "id": "2026-08-05-langflow-9198-kev-itw",
+      "title": "IBM/オープンソース Langflow に未認証コード実行、CISA KEV追加・実悪用650件超 (CVE-2026-9198, CVSS 9.8)",
+      "summary": "AIアプリ開発基盤Langflowのデフォルト構成で、未認証攻撃者が任意コードを実行し完全RCEに至るコードインジェクション。7/6以降KEVIntelが41カ国244 IPから650件超の悪用試行を観測、8/5にCISA KEV追加(FCEB是正期限8/7)。7月の1.10.1で修正済み。徳丸本のインジェクション章の典型で、bug bounty観点ではAI/LLM系の新興プロダクトに残るeval/exec到達点とデフォルト無認証エンドポイントは高配点の狙い目。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": "CVE-2026-9198",
+      "date": "2026-08-05",
+      "tags": [
+        "code-injection",
+        "rce",
+        "pre-auth",
+        "ai",
+        "kev",
+        "itw",
+        "web"
+      ],
+      "source": "The Hacker News / CISA / KEVIntel",
+      "url": "https://thehackernews.com/2026/08/cisa-flags-langflow-rce-tomcat-and-n.html"
+    },
+    {
+      "id": "2026-08-05-tomcat-34486-encryptinterceptor-kev",
+      "title": "Apache Tomcat の EncryptInterceptor 暗号化欠落でクラスタ侵害、KEV追加・AI主導攻撃で実悪用 (CVE-2026-34486, CVSS 7.5)",
+      "summary": "Tombcatクラスタ間通信に事前共有鍵暗号を付与するEncryptInterceptorを迂回でき、ノード間メッセージの機密性が失われる欠陥(Tomcat Tribes経由で未認証RCEに連鎖しうる)。8/5にCISA KEV追加。中国系がDeepSeek+Hermes Agentで自律的にスキャン悪用、SNOWLIGHTローダ配布campaignでも100カ国超を標的。4月の11.0.21/10.1.54/9.0.117で修正。bug bounty観点ではクラスタ/内部通信の暗号設定不備と信頼境界の誤りが論点。",
+      "severity": "high",
+      "cvss": 7.5,
+      "cve": "CVE-2026-34486",
+      "date": "2026-08-05",
+      "tags": [
+        "crypto",
+        "rce",
+        "cluster",
+        "kev",
+        "itw",
+        "web"
+      ],
+      "source": "The Hacker News / CISA / Unit 42",
+      "url": "https://thehackernews.com/2026/08/cisa-flags-langflow-rce-tomcat-and-n.html"
+    },
+    {
+      "id": "2026-08-05-nable-ncentral-18556-authbypass-kev",
+      "title": "N-able N-central に認証バイパス、KEV追加・実悪用(初回修正の不備でCVE-2026-18577と併存) (CVE-2026-18556, CVSS 8.2)",
+      "summary": "RMM基盤N-central の代替経路による認証バイパス。最初の修正が不完全で、追って別番号CVE-2026-18577が発行された経緯があり、8/5のKEV追加は両CVEとも実悪用中であることを示す。MSP基盤は多数の顧客環境への足がかりになるため影響が広い。徳丸本の認証・アクセス制御の失敗そのもので、bug bounty観点では『代替パス/チャネルによる認可回避』とパッチバイパス(不完全修正の再攻略)が高配点。",
+      "severity": "high",
+      "cvss": 8.2,
+      "cve": "CVE-2026-18556",
+      "date": "2026-08-05",
+      "tags": [
+        "auth",
+        "auth-bypass",
+        "patch-bypass",
+        "rmm",
+        "kev",
+        "itw"
+      ],
+      "source": "The Hacker News / CISA",
+      "url": "https://thehackernews.com/2026/08/cisa-flags-langflow-rce-tomcat-and-n.html"
+    },
+    {
+      "id": "2026-08-06-wordpress-703-xss-rce-64638",
+      "title": "WordPress 7.0.3 セキュリティリリース、ログイン画面の未認証Reflected XSS→RCE他12件 (CVE-2026-64638)",
+      "summary": "ログイン画面に未認証で到達するReflected XSSがあり、管理者が細工リンクを踏むとセッション乗っ取り経由でプラグイン投入等のPHPコード実行に至りうる(要標的型フィッシング)。同リリースにはContributor権限のStored XSS4件、URL検証のSSRF(link-local到達)、CSSインジェクション、メール確認バイパスも含む。pwn.aiやAnthropic等AI主導の発見が目立ち、7月のHackerOne報告は450件に急増。bug bounty観点ではXSS/SSRF/権限昇格の王道クラスで、認証前到達点の探索が要。",
+      "severity": "high",
+      "cvss": null,
+      "cve": "CVE-2026-64638",
+      "date": "2026-08-06",
+      "tags": [
+        "xss",
+        "reflected-xss",
+        "ssrf",
+        "rce",
+        "privilege-escalation",
+        "web"
+      ],
+      "source": "Patchstack",
+      "url": "https://patchstack.com/articles/wordpress-7-0-3-released-12-vulnerabilities-found-and-fixed/"
+    },
+    {
+      "id": "2026-08-06-odysseus-ai-workspace-rce",
+      "title": "AIワークスペース Odysseus に認証済みユーザーからのOSコマンド実行(スケジューラ悪用) (CVSS 9.9)",
+      "summary": "LLM対話用ワークスペースOdysseusで、非管理者の認証済みユーザーが2つの通常APIリクエストにまたがって管理者専用のshellアクションをスケジュールタスクへ密輸し、Odysseusプロセス権限でOSコマンドを実行できる。プロセスはパスワードハッシュ・TOTP秘密・プロバイダAPIキー・管理対象マシンのSSH鍵を保持するため被害は甚大。1.0.2で修正、悪用の証跡なし。bug bounty観点では多段リクエストにまたがる認可の抜けとスケジューラ/ジョブ機能を使った権限昇格が狙い目。",
+      "severity": "critical",
+      "cvss": 9.9,
+      "cve": null,
+      "date": "2026-08-06",
+      "tags": [
+        "command-injection",
+        "rce",
+        "authz",
+        "privilege-escalation",
+        "ai",
+        "web"
+      ],
+      "source": "The Hacker News / Manifold Security",
+      "url": "https://thehackernews.com/2026/08/threatsday-odysseus-rce-samsung-one.html"
+    },
+    {
+      "id": "2026-08-06-tplink-omada-ztp-15flaws",
+      "title": "TP-Link Omada等のゼロタッチ・プロビジョニングに15件の欠陥、ルータ乗っ取り・RCEの恐れ",
+      "summary": "Forescoutが、Omadaルータ等のZTP(ゼロタッチ・プロビジョニング)にクライアント側コード実行・情報露出・機器ハイジャック/なりすまし・暗号化通信の侵害を招く15件を発見。ハードコード暗号鍵による信頼チェーンの崩壊やRCEを含み、影響はIPカメラ・IoT・モバイルアプリ・クラウドアカウントにも波及。既知のCVE-2025-7850/7851と連鎖すると侵入経路になる。bug bounty観点ではハードコード鍵・プロビジョニング経路の信頼境界・デバイスなりすましが論点。",
+      "severity": "high",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-08-06",
+      "tags": [
+        "hardcoded-keys",
+        "rce",
+        "info-disclosure",
+        "iot",
+        "router",
+        "spoofing"
+      ],
+      "source": "The Hacker News / Forescout",
+      "url": "https://thehackernews.com/2026/08/threatsday-odysseus-rce-samsung-one.html"
+    },
     {
       "id": "2026-07-27-velocloud-16812-itw",
       "title": "Arista VeloCloud Orchestrator On-Prem に未認証OSコマンドインジェクション(CVSS 10.0)、ゼロデイ実悪用 (CVE-2026-16812)",
@@ -968,108 +1083,6 @@
       ],
       "source": "Cowork weekly-cve-digest",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-    },
-    {
-      "id": "2026-wu-ssti-uber",
-      "title": "SSTI: Uber の Server-Side Template Injection (HackerOne #125980)",
-      "summary": "テンプレートエンジンにユーザ入力が渡りサーバ側で評価される古典SSTI。{{7*7}} 系のポリグロットで検知→コード実行へ。入力がコード文脈へ乗り換わる境界の教科書例。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "ssti",
-        "web",
-        "writeup",
-        "bugbounty"
-      ],
-      "source": "HackerOne",
-      "url": "https://hackerone.com/reports/125980"
-    },
-    {
-      "id": "2026-wu-ssrf-analytics",
-      "title": "SSRF: 解析機能経由の Server-Side Request Forgery (HackerOne #2262382)",
-      "summary": "サーバ側でURLを取得する解析/プレビュー機能を突くSSRF。内部メタデータや内部APIへ横展開。サーバ側生成機能はSSRF/キャッシュ/スマグリングの宝庫という原則の実例。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "ssrf",
-        "web",
-        "writeup",
-        "bugbounty"
-      ],
-      "source": "HackerOne",
-      "url": "https://hackerone.com/reports/2262382"
-    },
-    {
-      "id": "2026-wu-oauth-pixiv",
-      "title": "OAuth: pixiv の OAuth 実装不備 (HackerOne #1861974)",
-      "summary": "リダイレクトURIやstate検証の甘さを突くOAuthフローの認可バイパス系。JSレンダリングで全文取得できず要点は公開要約ベース。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "oauth",
-        "auth",
-        "web",
-        "writeup",
-        "bugbounty"
-      ],
-      "source": "HackerOne",
-      "url": "https://hackerone.com/reports/1861974"
-    },
-    {
-      "id": "2026-wu-protopollution-kibana",
-      "title": "プロトタイプ汚染→RCE: Kibana (CVE-2019-7609)",
-      "summary": "JSのプロトタイプ汚染から最終的にRCEへ到達した代表事例。__proto__ 経由でオブジェクト既定値を書き換え、実行経路を掌握する流れを整理。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "prototype-pollution",
-        "rce",
-        "web",
-        "writeup"
-      ],
-      "source": "securitum",
-      "url": "https://research.securitum.com/prototype-pollution-rce-kibana-cve-2019-7609/"
-    },
-    {
-      "id": "2026-wu-mxss-dompurify",
-      "title": "mXSS: DOMPurify のサニタイズbypass",
-      "summary": "名前空間混乱によるmutation XSSでサニタイザを回避。パースとサニタイズの解釈差が生む再序列化の穴を突く。XSS深掘りの必読。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "xss",
-        "mxss",
-        "web",
-        "writeup"
-      ],
-      "source": "securitum",
-      "url": "https://research.securitum.com/dompurify-bypass-using-mxss/"
-    },
-    {
-      "id": "2026-wu-cache-poisoning",
-      "title": "キャッシュ汚染: Practical Web Cache Poisoning (PortSwigger)",
-      "summary": "unkeyedな入力でキャッシュを汚染し他ユーザへペイロードを配信。キー化されない入力の発見手順が体系化されている。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "cache-poisoning",
-        "web",
-        "writeup"
-      ],
-      "source": "PortSwigger Research",
-      "url": "https://portswigger.net/research/practical-web-cache-poisoning"
     }
   ]
-    }
+}
