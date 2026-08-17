@@ -1,6 +1,138 @@
 {
-  "updated": "2026-08-10T14:40:01+09:00",
+  "updated": "2026-08-17T10:06:45+09:00",
   "items": [
+    {
+      "id": "2026-08-11-metabase-72898-sqli-kev",
+      "title": "Metabase の未認証SQLインジェクションが実悪用、パスワードリセットで管理者奪取 (CVE-2026-72898, CVSS 10.0, KEV)",
+      "summary": "BI基盤Metabaseの未認証エンドポイント POST /api/session/reset_password で、リクエストボディの未宣言フィールドがDBユーザ照合に構造化入力として到達し、未認証SQLインジェクション→管理者権限奪取に至る。攻撃者は設定変更や接続DB資格情報の窃取が可能。8/3にMetabase Cloudへの攻撃を検知、8/6にアドバイザリ公開、8/11にCISA KEV追加。徳丸本のSQLインジェクション章そのままで、bug bounty観点では『認証前に到達するreset_password等の入口』と『識別子として扱うべき値に構造化データを注入できる型/バリデーション不備』が高配点の狙い目。暫定対策は当該エンドポイントの遮断。",
+      "severity": "critical",
+      "cvss": 10.0,
+      "cve": "CVE-2026-72898",
+      "date": "2026-08-11",
+      "tags": [
+        "sqli",
+        "auth-bypass",
+        "account-takeover",
+        "pre-auth",
+        "kev",
+        "itw",
+        "web"
+      ],
+      "source": "The Hacker News / CISA / Bishop Fox",
+      "url": "https://thehackernews.com/2026/08/metabase-zero-day-exploited-in-wild.html"
+    },
+    {
+      "id": "2026-08-12-geoserver-jsonarraycontains-sqli-rce-0day",
+      "title": "GeoServer の未認証SQLインジェクション0day、jsonArrayContains 経由でRCEに至りうる・公開直後から探索が横行",
+      "summary": "地理空間データ基盤GeoServerの jsonArrayContains 機能で、ユーザ供給引数がクエリ組み立て前に十分にサニタイズされず未認証SQLインジェクションが成立。DBがsa権限等の構成ではRCEに到達しうる。8/12 10:46 UTCにX上の研究者(@q1uf3ng)が公開し、数時間以内に少数IPから数百件のスキャン/探索を観測。8/13時点で未パッチかつCVE未採番、確認済み侵害の報告はなくスキャン主体。徳丸本のインジェクション対策(プレースホルダ/入力の型検証)の欠落例で、bug bounty観点ではOSSの地理・検索系機能に残るクエリ組み立て箇所とDB権限設定が論点。パッチ待ちのため露出面の遮断/WAFで暫定対応。",
+      "severity": "critical",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-08-12",
+      "tags": [
+        "sqli",
+        "rce",
+        "pre-auth",
+        "0day",
+        "itw",
+        "web"
+      ],
+      "source": "The Hacker News / Field Effect / SecurityWeek",
+      "url": "https://thehackernews.com/2026/08/unpatched-geoserver-zero-day-targeted.html"
+    },
+    {
+      "id": "2026-08-11-windows-dns-62878-wormable-rce",
+      "title": "Windows DNS Server に未認証RCE、ワーム化しうるスタックオーバーフロー (CVE-2026-62878, CVSS 9.8)",
+      "summary": "8月Patch Tuesdayで修正。Windows DNS Serverのスタックベースバッファオーバーフローにより、リモート未認証・ユーザ操作不要でコード実行に至る。ZDIのDustin Childsはワーム化しうる点を指摘し、DNSがドメイン環境の基幹サービスであることから内外いずれの位置からも到達しうる最重要級と評価。同月は未認証CVSS9.8のRCEが計4件(DNS系ほか)。ネット露出のDNSは最優先でKB適用を。bug bounty観点では直接該当しにくいメモリ破壊系だが、境界サービスの未認証到達点という発想は共通で優先度が高い。",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cve": "CVE-2026-62878",
+      "date": "2026-08-11",
+      "tags": [
+        "rce",
+        "pre-auth",
+        "memory-corruption",
+        "wormable",
+        "dns"
+      ],
+      "source": "SecurityWeek / BleepingComputer / ZDI",
+      "url": "https://www.securityweek.com/august-2026-patch-tuesday-microsoft-fixes-421-cves-one-exploited-zero-day/"
+    },
+    {
+      "id": "2026-08-11-windows-afd-68820-uaf-zeroday-kev",
+      "title": "Windows afd.sys(WinSock)のUse-After-Free 実悪用ゼロデイ、SYSTEM昇格 (CVE-2026-68820, KEV)",
+      "summary": "Windows SocketsのカーネルドライバAncillary Function Driver for WinSock (afd.sys) のUse-After-Freeにより、ローカル攻撃者がSYSTEM権限へ昇格。実際に悪用中のゼロデイとして8月Patch Tuesdayで修正、8/11にCISA KEV追加。RCEと連鎖して初期侵入後の権限昇格に使われる典型パターン。bug bounty観点では直接のWebクラスではないが、EoPは侵入後の被害拡大に直結するため、多層防御と迅速なパッチ適用の優先度が高い。",
+      "severity": "high",
+      "cvss": null,
+      "cve": "CVE-2026-68820",
+      "date": "2026-08-11",
+      "tags": [
+        "privilege-escalation",
+        "use-after-free",
+        "kernel",
+        "zero-day",
+        "kev",
+        "itw"
+      ],
+      "source": "SecurityWeek / CISA / BleepingComputer",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/08/11/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "2026-08-11-cisco-asa-ftd-20349-vpn-dos-kev",
+      "title": "Cisco ASA/FTD の Remote Access SSL VPN に未認証DoS、実悪用でKEV追加 (CVE-2026-20349, CVSS 8.6)",
+      "summary": "Cisco Secure Firewall ASA/FTD で、Remote Access SSL VPN が細工HTTPリクエスト処理時のヒープメモリ処理不備(CWE-244)により、未認証・操作不要でデバイスをリロードさせられDoSに至る。ネット露出のVPNゲートウェイが標的になりやすく、8/11にCISA KEV追加。徳丸本の入力処理・エラーハンドリング不備の観点に通じ、bug bounty観点では境界機器の未認証到達点と例外処理の甘さが論点。固定版へ更新を。",
+      "severity": "high",
+      "cvss": 8.6,
+      "cve": "CVE-2026-20349",
+      "date": "2026-08-11",
+      "tags": [
+        "dos",
+        "pre-auth",
+        "vpn",
+        "kev",
+        "itw"
+      ],
+      "source": "The Hacker News / CISA / SOC Prime",
+      "url": "https://thehackernews.com/2026/08/cisco-asa-and-ftd-flaw-exploited-in.html"
+    },
+    {
+      "id": "2026-08-13-citrix-netscaler-8451-saml-overread-itw",
+      "title": "Citrix NetScaler の SAML IdP でメモリ過読(CitrixBleed風)、PoC公開後に継続悪用 (CVE-2026-8451, CVSS 8.8)",
+      "summary": "NetScaler ADC/GatewayをSAML IdPとして構成した際、/saml/login のXMLパーサの入力検証不備で境界外読み取り(out-of-bounds read)が発生し、未認証でメモリを漏えい。セッショントークンやCookie、資格情報が含まれうるためセッション乗っ取り→MFA迂回に連鎖しうる(CitrixBleed類似)。PoC公開後に実悪用が観測され、8月中旬も探索/攻撃が継続。bug bounty観点では認証フロー周辺のパーサ・メモリ漏えいと、漏れたトークンによる認可回避の連鎖が高配点。14.1-72.61/13.1-63.18以降へ更新を。",
+      "severity": "high",
+      "cvss": 8.8,
+      "cve": "CVE-2026-8451",
+      "date": "2026-08-13",
+      "tags": [
+        "memory-disclosure",
+        "session",
+        "auth-bypass",
+        "saml",
+        "pre-auth",
+        "itw",
+        "web"
+      ],
+      "source": "CrowdSec / Dark Reading",
+      "url": "https://www.crowdsec.net/vulntracking-report/cve-2026-8451-citrix-netscaler-saml-memory-overread"
+    },
+    {
+      "id": "2026-08-12-portswigger-http-terminator-desync",
+      "title": "PortSwigger研究(James Kettle):自律システム『HTTP Terminator』が新手のHTTP desyncを発見・実証",
+      "summary": "PortSwiggerのJames Kettleが、攻撃技法を自律的に考案して実サイトを大規模に検証する『HTTP Terminator』を構築し、4年来のHTTP desync(リクエストスムグリング)研究をさらに前進させたと発表。完全な技術論文に加え、ソースコードと他研究者向けの手法ブループリントを公開。脆弱性そのものではなくbug bounty/Web研究の最前線トピックで、request smuggling/desyncの検出観点とフロント–バック間のパース差異という王道クラスを学ぶ好材料。",
+      "severity": "info",
+      "cvss": null,
+      "cve": null,
+      "date": "2026-08-12",
+      "tags": [
+        "request-smuggling",
+        "http-desync",
+        "research",
+        "web",
+        "bug-bounty"
+      ],
+      "source": "PortSwigger Research",
+      "url": "https://portswigger.net/blog/can-ai-invent-new-attack-techniques-new-research-from-james-kettle-and-portswigger-research"
+    },
     {
       "id": "2026-08-05-langflow-9198-kev-itw",
       "title": "IBM/オープンソース Langflow に未認証コード実行、CISA KEV追加・実悪用650件超 (CVE-2026-9198, CVSS 9.8)",
@@ -121,7 +253,7 @@
       "title": "Arista VeloCloud Orchestrator On-Prem に未認証OSコマンドインジェクション(CVSS 10.0)、ゼロデイ実悪用 (CVE-2026-16812)",
       "summary": "SD-WAN管理基盤VeloCloud Orchestrator On-Premのweb UIで、認証情報不要・ネットワーク到達性のみで任意OSコマンドを実行できる最大深刻度の欠陥。攻撃者は公開オーケストレータ端点をスキャンしHTTP POST/GETでペイロードを投下、永続化や横展開に利用。7/27 Arista SA-0144公開と同日にCISA KEV追加。Hosted/Dedicated版は事前パッチ済み。徳丸本のOSコマンドインジェクション章の典型で、bug bounty観点では管理系Web UIのコマンド構築箇所(system/exec呼び出し)が最重点。",
       "severity": "critical",
-      "cvss": 10,
+      "cvss": 10.0,
       "cve": "CVE-2026-16812",
       "date": "2026-07-27",
       "tags": [
@@ -323,7 +455,7 @@
     {
       "id": "2026-07-15-legacyhive-profsvc-0day-poc",
       "title": "Patch Tuesday直後にWindows ProfSvcのゼロデイPoC「LegacyHive」公開(権限昇格)",
-      "summary": "研究者Chaotic EclipseがUser Profile Service(ProfSvc)の欠陥PoC「LegacyHive」を7月Patch Tuesdayの1時間未満で公開。認証済み攻撃者が他ユーザーのレジストリハイブをロードでき権限昇格に繋がる。最新更新適用済みの全サポート版で機能するとされる。同月MSは記録的な622件を修正し、SharePoint/ADFSの2件が実悪用として警告。bug bountyというよりローカル権限昇格/レジストリ悪用の解説枠で、パッチ後も残る設計面の課題として要注視(未確認情報を含むため注意)。",
+      "summary": "研究者Chaotic EclipseがUser Profile Service(ProfSvc)の欠陥PoC「LegacyHive」を7月Patch Tuesdayの1時間未満で公開。認証済み攻撃者が他ユーザーのレジストリハイブをロードでき権限昇格に繋がる。最新更新適用済みの全サポート版で機能するとされる。同月MSは記録的な622件を修正し、SharePoint/ADFSの2件が実悪用として警告。bug bounty観点というよりローカル権限昇格/レジストリ悪用の解説枠で、パッチ後も残る設計面の課題として要注視(未確認情報を含むため注意)。",
       "severity": "medium",
       "cvss": null,
       "cve": null,
@@ -396,7 +528,7 @@
     },
     {
       "id": "2026-07-21-sharepoint-50522-poc",
-      "title": "SharePoint デシリアライゼーションRCE、公開PoC後に実悪用・マシンキー窃取 (CVE-2026-50522, CVSS 9.8)",
+      "title": "SharePoint デシリアゼーションRCE、公開PoC後に実悪用・マシンキー窃取 (CVE-2026-50522, CVSS 9.8)",
       "summary": "オンプレSharePointの信頼できないデータのデシリアライズで未認証RCE。公開PoC(/_trust/default.aspxへ偽造SecurityContextTokenのCookieにBinaryFormatterペイロード)後にwatchTowrがITW検知。攻撃者は単一リクエストでマシンキーを窃取しViewState偽造による永続化を狙う。7/22 KEV追加。CVE-2026-58644に続くSharePoint deser連鎖で、bug bounty観点では.NETのViewState/BinaryFormatterは高配点ガジェット探索の的。パッチだけでなく鍵ローテーションが必須。",
       "severity": "critical",
       "cvss": 9.8,
@@ -436,7 +568,7 @@
       "title": "Fastjson 1.x にガジェット不要の未認証RCE、パッチ無しで実悪用 (CVE-2026-16723, CVSS 9.0)",
       "summary": "AlibabaのJava JSONライブラリFastjson 1.2.68〜1.2.83で、AutoTypeやサードパーティガジェットに依存しない単一ペイロードのRCE。Spring Boot構成下では悪意あるJSONリクエストがJavaプロセス権限で未認証実行に至る。ThreatBook/Impervaが7/25にITWを報告。1.xは2024/10にアーカイブ済みで恒久パッチ無し、SafeMode有効化か2.xへの移行が唯一の対策。徳丸本の安全でないデシリアライズ/型指定の危険性そのもので、bug bounty観点ではJSONパーサの型解決とautotype挙動は要チェック。",
       "severity": "critical",
-      "cvss": 9,
+      "cvss": 9.0,
       "cve": "CVE-2026-16723",
       "date": "2026-07-25",
       "tags": [
@@ -472,7 +604,7 @@
       "title": "7-Zip のXZデコーダにヒープオーバーフローRCE、26.02で修正 (CVE-2026-14266, CVSS 7.0)",
       "summary": "7-ZipのXZ展開処理で出力バッファの残容量チェック不足によりヒープベースのバッファオーバーフローが発生し、細工したXZアーカイブを開くとユーザ権限で任意コード実行の恐れ。21.07〜26.01が影響、26.02で修正(残容量チェック追加)。ZDIはHigh(7.0)と評価。現時点で実悪用の報告は無い。メモリ安全性の古典で、bug bounty/脆弱性研究ではファイルパーサのファジングとバウンダリチェックが王道の狙い目。",
       "severity": "high",
-      "cvss": 7,
+      "cvss": 7.0,
       "cve": "CVE-2026-14266",
       "date": "2026-07-18",
       "tags": [
@@ -557,7 +689,7 @@
     },
     {
       "id": "2026-07-16-sharepoint-58644-rce",
-      "title": "SharePoint に未認証寄りの重大デシリアライゼーションRCE、KEV追加 (CVE-2026-58644, CVSS 9.8)",
+      "title": "SharePoint に未認証寄りの重大デシリアゼーションRCE、KEV追加 (CVE-2026-58644, CVSS 9.8)",
       "summary": "オンプレSharePoint Server(Subscription/2019/2016)の信頼できないデータのデシリアライズにより、Site Owner相当で認証したネットワーク攻撃者が任意コードを注入・実行。7/16にCISA KEV追加。既報のCVE-2026-45659(CVSS8.8)と併せ、SharePointのdeser系が連続で実悪用に。IISマシンキー窃取→ViewState偽造で永続化する定番チェーンにつながり、bug bountyでも.NETのBinaryFormatter/ViewState周りは高配点ガジェット探索の的。",
       "severity": "critical",
       "cvss": 9.8,
@@ -613,7 +745,7 @@
       "title": "SonicWall SMA1000 の未認証SSRFと管理者コマンド注入がゼロデイ悪用、KEV追加 (CVE-2026-15409 / CVE-2026-15410)",
       "summary": "WorkPlaceインターフェースの未認証SSRF(CVE-2026-15409, CVSS10.0)で、リモート攻撃者がアプライアンスに任意先へのリクエストを送らせられる。加えて認証済み管理者による任意OSコマンド実行(CVE-2026-15410)も。Rapid7 MDRが実際の標的型ゼロデイ悪用を検知し7/14 KEV登録、是正期限は極めて短い。SSRFはbug bountyの花形で、内部メタデータ/管理APIへの到達可能性がキモ。境界機器の未認証SSRFはクラウド認証情報奪取に直結しうる。",
       "severity": "critical",
-      "cvss": 10,
+      "cvss": 10.0,
       "cve": "CVE-2026-15409",
       "date": "2026-07-14",
       "tags": [
@@ -703,7 +835,7 @@
       "title": "Adobe ColdFusion に認証前RCE、公開2時間で悪用開始・KEV登録 (CVE-2026-48282, CVSS 10.0)",
       "summary": "RDSのFILEIOハンドラがRPCリクエスト中のユーザー制御パスを正規化・境界チェックなしでファイルAPIへ渡すため、パストラバーサルでWebルートに任意のCFMLを書き込み未認証RCEに至る。RDS有効かつRDS認証無効の構成が条件。公開から2時間で悪用が観測され、7/7にKEV登録(期限7/10)。徳丸本のディレクトリトラバーサルの章そのままの『パス検証欠如→ファイル書き込み→コード実行』チェーンで、bug bountyでもfile write系は最優先で見る価値がある。",
       "severity": "critical",
-      "cvss": 10,
+      "cvss": 10.0,
       "cve": "CVE-2026-48282",
       "date": "2026-07-07",
       "tags": [
@@ -722,7 +854,7 @@
       "title": "Joomla系ページビルダー2種に未認証ファイルアップロード→RCE、実悪用でKEV登録 (CVE-2026-48908 / CVE-2026-56290, CVSS 10.0)",
       "summary": "JoomShaper SP Page Builder と Joomlack Page Builder CK の両方で、危険なファイルタイプの無制限アップロードにより未認証RCEが可能。攻撃者がJoomlaサイトを広くスキャンしており、豪州では WordPress/Joomla 等CMSへの大規模攻撃も報告された。7/7にKEV登録(期限7/10)。ファイルアップロードは拡張子・Content-Type・保存先の三点検証が定石で、bug bountyでも未認証エンドポイントのupload機能は常に高優先度。",
       "severity": "critical",
-      "cvss": 10,
+      "cvss": 10.0,
       "cve": "CVE-2026-48908",
       "date": "2026-07-07",
       "tags": [
@@ -778,7 +910,7 @@
       "title": "Ubiquiti UniFi エコシステムに25件の脆弱性、Connect はCVSS 10.0のコマンドインジェクション (CVE-2026-50746 等)",
       "summary": "UniFi Connect(〜3.4.16)の不適切なアクセス制御によりネットワーク到達可能な攻撃者がホストでコマンドインジェクション可能(CVSS 10.0)。UniFi Talk は認証済みSQLi(9.9)、UniFi Access もコマンドインジェクション(9.9)で、Protect/OS Server含め計25件が数日で開示された。Censysは10万超のUniFi OSインスタンスの露出を観測。悪用は未確認だが低複雑度・ユーザー操作不要のものが6件あり、管理界面のネットワーク露出制限が急務。",
       "severity": "critical",
-      "cvss": 10,
+      "cvss": 10.0,
       "cve": "CVE-2026-50746",
       "date": "2026-07-08",
       "tags": [
@@ -810,7 +942,7 @@
     {
       "id": "2026-07-08-roundcube-universities",
       "title": "中国系クラスタが Roundcube のXSSで北米の大学研究者を標的、メール開封のみで認証情報窃取 (CVE-2024-42009, CVSS 9.3)",
-      "summary": "Proofpoint が UNK_MassTraction と命名したクラスタが、Roundcube のstored XSS (CVE-2024-42009) を悪用。細工メールを開くだけでJSが実行され、ID/パスワード/Cookie/2FA情報を収集するステーラー『IceCube』が動作、さらにデシリアライゼーション欠陥 CVE-2025-49113 でWebシェルとVShellを設置しRCEに到達。国家安全保障・天体物理・素粒子系の研究者が標的。WebメールのXSSは『開くだけ』でセッション奪取に直結する好例で、n-day管理の重要性を示す。",
+      "summary": "Proofpoint が UNK_MassTraction と命名したクラスタが、Roundcube のstored XSS (CVE-2024-42009) を悪用。細工メールを開くだけでJSが実行され、ID/パスワード/Cookie/2FA情報を収集するスティーラー『IceCube』が動作、さらにデシリアゼーション欠陥 CVE-2025-49113 でWebシェルとVShellを設置しRCEに到達。国家安全保障・天体物理・素粒子系の研究者が標的。WebメールのXSSは『開くだけ』でセッション奪取に直結する好例で、n-day管理の重要性を示す。",
       "severity": "critical",
       "cvss": 9.3,
       "cve": "CVE-2024-42009",
@@ -879,8 +1011,8 @@
     },
     {
       "id": "2026-07-01-sharepoint-deser",
-      "title": "Microsoft SharePoint に安全でないデシリアライゼーションRCE、KEV登録 (CVE-2026-45659, CVSS 8.8)",
-      "summary": "Site Member(標準の投稿者権限)を持つ認証済み攻撃者が、信頼できないデータのデシリアライズを悪用し任意コード実行。6/29から悪用開始、7/1にCISA KEV登録(是正期限7/4)。徳丸本でも触れるデシリアライゼーションのガジェットチェーン系で、認証済みでも低権限から到達できる点が要注意。",
+      "title": "Microsoft SharePoint に安全でないデシリアゼーションRCE、KEV登録 (CVE-2026-45659, CVSS 8.8)",
+      "summary": "Site Member(標準の投稿者権限)を持つ認証済み攻撃者が、信頼できないデータのデシリアライズを悪用し任意コード実行。6/29から悪用開始、7/1にCISA KEV登録(是正期限7/4)。徳丸本でも触れるデシリアゼーションのガジェットチェーン系で、認証済みでも低権限から到達できる点が要注意。",
       "severity": "high",
       "cvss": 8.8,
       "cve": "CVE-2026-45659",
@@ -900,7 +1032,7 @@
       "title": "SimpleHelp のOIDC認証バイパスでTechnician奪取、Djinn Stealer配布 (CVE-2026-48558, CVSS 10.0)",
       "summary": "OIDCフローで偽造トークン内の任意IDクレームを受理し、未認証で特権Technicianセッションを取得。初回ログイン時にMFAを自己登録できる仕様のためMFAも回避。奪取後にTaskWeaver(Node.jsローダ)とDjinn Stealer(クラウド/AIツール/SSH/ウォレット等の認証情報窃取)を配布。約1000台が露出。bug bounty観点ではトークン検証不備(署名/issuer/claim検証欠落)による認可バイパスの好例。",
       "severity": "critical",
-      "cvss": 10,
+      "cvss": 10.0,
       "cve": "CVE-2026-48558",
       "date": "2026-06-30",
       "tags": [
@@ -916,7 +1048,7 @@
     {
       "id": "2026-07-03-fatfs",
       "title": "組込み向けFatFsに7件の脆弱性、数百万デバイスに影響・上流未修正 (CVE-2026-6682等)",
-      "summary": "runZeroが、USB/SDのFAT/exFATを扱う小型ライブラリFatFsに7件を開示。最重要はFAT32マウント処理の整数オーバーフローCVE-2026-6682(CVSS 7.6)で、誤ったファイルサイズがread長として扱われメモリ破壊→コード実行に至りうる。ESP-IDF/STM32Cube/Zephyr/MicroPython等が採用。単独メンテナと連絡取れずJPCERT/CC経由でも応答なく、メモリ破壊系は上流未修正。サプライチェーン波及の典型。",
+      "summary": "runZeroが、USB/SDのFAT/exFATを扱う小型ライブラリFatFsに7件を開示。最重要はFAT32マウント処理の整数オーバーフローCVE-2026-6682(CVSS 7.6)で、誤ったファイルサイズがread長として扱われメモリ破壊→コード実行に至りうる。ESP-IDF/STM32Cube/Zephyr/MicroPython等が採用。単独メンテと連絡取れずJPCERT/CC経由でも応答なく、メモリ破壊系は上流未修正。サプライチェーン波及の典型。",
       "severity": "high",
       "cvss": 7.6,
       "cve": "CVE-2026-6682",
@@ -952,9 +1084,9 @@
     {
       "id": "2026-06-23-cve-unifi",
       "title": "Ubiquiti UniFi OS に認証前RCEの3段チェーン (CVSS 10.0, KEV登録・実悪用中)",
-      "summary": "CVE-2026-34908/34909/34910 の3連鎖で認証前リモートコード実行が成立。各10.0で6/23にCISA KEV登録、実際に悪用が確認されている。境界機器の管理面が狙われる典型で、外向けUniFi管理ポートの露出見直しが急務。",
+      "summary": "CVE-2026-34908/34909/34910 の3連鎖で認証前リモートコード実行が成立。計10.0で6/23にCISA KEV登録、実際に悪用が確認されている。境界機器の管理面が狙われる典型で、外向けUniFi管理ポートの露出見直しが急務。",
       "severity": "critical",
-      "cvss": 10,
+      "cvss": 10.0,
       "cve": "CVE-2026-34908",
       "date": "2026-06-23",
       "tags": [
@@ -966,123 +1098,6 @@
       ],
       "source": "CISA KEV / Ubiquiti",
       "url": "https://www.cisa.gov/news-events/alerts/2026/06/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
-    },
-    {
-      "id": "2026-06-25-cve-cucm-ssrf",
-      "title": "Cisco Unified CM の SSRF が root 到達につながる (CVE-2026-20230, KEV登録)",
-      "summary": "サーバ側リクエスト生成機能を悪用するSSRFから内部到達・特権奪取まで連鎖。6/25にKEV登録。SSRFが単なる情報取得で終わらず、内部メタデータ/管理APIへ横展開して権限昇格する好例で、bug bounty のSSRF深掘り観点と直結。",
-      "severity": "high",
-      "cvss": 7.5,
-      "cve": "CVE-2026-20230",
-      "date": "2026-06-25",
-      "tags": [
-        "ssrf",
-        "web",
-        "kev",
-        "priv-esc"
-      ],
-      "source": "Cisco Security Advisory",
-      "url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-cucm-ssrf-cXPnHcW.html"
-    },
-    {
-      "id": "2026-06-25-cve-windchill",
-      "title": "PTC Windchill に安全でないデシリアライゼーション (CVE-2026-12569, KEV登録)",
-      "summary": "信頼できないオブジェクトのデシリアライズによりコード実行に至る。6/25にKEV登録され実悪用が確認済み。Javaデシリアライゼーションのガジェットチェーン系で、入力がコード文脈へ乗り換わる境界の典型パターン。",
-      "severity": "high",
-      "cvss": 8.1,
-      "cve": "CVE-2026-12569",
-      "date": "2026-06-25",
-      "tags": [
-        "deserialization",
-        "rce",
-        "kev"
-      ],
-      "source": "CISA KEV / PTC",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/06/25/cisa-adds-two-known-exploited-vulnerabilities-catalog"
-    },
-    {
-      "id": "2026-06-24-cve-everest-forms",
-      "title": "WordPress Everest Forms の eval 経由 RCE、実悪用継続中",
-      "summary": "フォーム処理内の eval にユーザ入力が到達し任意コード実行。実際に悪用が続いている。ユーザ入力→コード評価という最短経路のインジェクションで、今週の学習テーマ『信頼できない入力がコード文脈へ流れ込む』の代表例。",
-      "severity": "critical",
-      "cvss": 9.8,
-      "cve": null,
-      "date": "2026-06-24",
-      "tags": [
-        "rce",
-        "web",
-        "wordpress",
-        "eval",
-        "injection"
-      ],
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/06/hackers-exploit-critical-everest-forms.html"
-    },
-    {
-      "id": "2026-06-23-cve-lantronix",
-      "title": "Lantronix 機器の脆弱性が KEV 登録 (CVE-2025-67038)",
-      "summary": "6/23にKEV登録された組込みデバイス系の実悪用脆弱性。ネットワーク境界のアプライアンスが継続的に狙われている流れの一つ。",
-      "severity": "high",
-      "cvss": null,
-      "cve": "CVE-2025-67038",
-      "date": "2026-06-23",
-      "tags": [
-        "iot",
-        "kev",
-        "embedded"
-      ],
-      "source": "CISA KEV",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/06/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
-    },
-    {
-      "id": "2026-06-26-cve-netvault",
-      "title": "Quest NetVault Backup に複数脆弱性 (ZDIアドバイザリ)",
-      "summary": "ZDIの一次アドバイザリで公開されたNetVaultの脆弱性クラスタ。認証要否に微妙なニュアンスがあり、バックアップ基盤という高価値ターゲットが標的。CVSSベクタの一部はNVD要確認。",
-      "severity": "high",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-26",
-      "tags": [
-        "backup",
-        "web",
-        "zdi"
-      ],
-      "source": "Zero Day Initiative",
-      "url": "https://threat-modeling.com/vulnerability-intelligence-report-june-26-2026/"
-    },
-    {
-      "id": "2026-06-27-cve-libssh2",
-      "title": "libssh2 の脆弱性に PoC 公開 (6/27)",
-      "summary": "広く組み込まれるSSHクライアントライブラリlibssh2の脆弱性で、6/27にPoCが公開され枠内入り。依存ライブラリ経由で影響範囲が広がるサプライチェーン観点で注視。",
-      "severity": "medium",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-27",
-      "tags": [
-        "ssh",
-        "library",
-        "poc",
-        "supply-chain"
-      ],
-      "source": "週次脆弱性インテリジェンス",
-      "url": "https://threat-modeling.com/vulnerability-intelligence-report-june-26-2026/"
-    },
-    {
-      "id": "2026-06-30-digest",
-      "title": "【まとめ】今週のWeb系CVEダイジェスト (6/23–6/30)：KEV登録ラッシュ",
-      "summary": "対象週の主役はKEV登録の集中（Ubiquiti 3連鎖/Lantronix/Cisco CUCM/PTC Windchill 等、いずれも実悪用確認）。学習価値Top3は eval(Everest Forms) / SSRF→root(Cisco) / 3段チェーン(Ubiquiti)。共通テーマは『信頼できない入力がコード文脈へ流れ込む』インジェクション系。毎週月曜8時に自動生成する運用を設定済み。",
-      "severity": "info",
-      "cvss": null,
-      "cve": null,
-      "date": "2026-06-30",
-      "tags": [
-        "digest",
-        "weekly",
-        "kev",
-        "summary"
-      ],
-      "source": "Cowork weekly-cve-digest",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     }
   ]
-}
+    }
